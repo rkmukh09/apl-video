@@ -4,7 +4,7 @@
 - Pull every number from the live article (website repo `rkmukh09/american-padel-labs`, `origin/main`, `src/data/blogPosts.ts`). Never invent numbers.
 - Storyboard table: Google Doc "APL - July 2026 Blog Content" (1eta5V7OTsyuLDztYGdg9JgE_tg4jyVKxQy6ajpJbex0), tab "6. Infographics".
   Columns: Page | Frames (all 4 formats) | Visual | On-screen text | Talk track | Changes. Keep `storyboards/<slug>.json` in sync.
-- Tab layout: "How to post" at the top, then one Heading 2 per article with Status, Video (storyboard table), Posting checklist (Channel | File | Caption | Posted), LinkedIn article, Carousel. Add a new article as a new Heading 2 in the same shape.
+- Tab layout: "How to post" at the top, then one Heading 2 per article with Status, Video (storyboard table), Posting checklist (Channel | File | Caption | Posted), LinkedIn article, Carousel. Add a new article as a new Heading 2 in the same shape, and add a linked line for it in the Contents list at the top.
 - Re-read the table before every render; Raj edits copy there.
 
 ## 2. Stills (iterate here until approved)
