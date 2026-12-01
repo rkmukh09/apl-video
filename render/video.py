@@ -29,7 +29,7 @@ os.makedirs(OUT, exist_ok=True)
 ORDER = [('01_hook', 6.5), ('03_pad', 4.0), ('04_total', 5.0), ('06_setback', 4.5), ('07_orientation', 4.0),
          ('09_lights', 5.0), ('10_cta_permits', 4.0), ('12_ai', 5.5), ('end', 1.5)]               # 40 s
 # when the title and caption come in on each page (seconds into the page)
-TEXT_T = {'01_hook': (0.1, 3.8), '12_ai': (2.6, 3.1), 'end': (99, 99)}
+TEXT_T = {'01_hook': (0.1, 3.8), '12_ai': (0.1, 4.0), 'end': (99, 99)}
 
 # ---------- capture ----------
 def capture(fn, rec=False):
@@ -162,46 +162,55 @@ def draw_ball(img, b, alpha=1.0):
     return img * (1 - alpha) + o * alpha
 
 # ---------- robot ----------
-def robot_layer(x, y, s, dig=0.0, bend=0.0, shrug=0.0, drop=0.0):
-    """dig: shovel pushed into the ground (0..1); bend: shovel bent and dropped (0..1); shrug: arms up (0..1)."""
+def robot_layer(x, y, s, lift=0.0, bend=0.0, dropped=False, look=0.0, shrug=0.0, drop=0.0, spark=0.0, bob=0.0):
+    """lift: shovel raised (0..1); bend: blade bent (0..1); dropped: shovel lying on the ground;
+    look: head turned down to the shovel (0..1); shrug: arms up (0..1); spark: impact flash (0..1)."""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im, 'RGBA')
     G = (205, 210, 218, 255); D = (60, 64, 74, 255); OR = (240, 150, 90, 255); WOOD = (150, 104, 64, 255); STL = (150, 156, 168, 255)
-    y = y - drop; bob = dig * 10 * s - shrug * 6 * s
-    d.ellipse((x - 40 * s, y + drop - 8 * s, x + 40 * s, y + drop + 8 * s), fill=(0, 0, 0, int(60 * (1 - min(drop / (300 * s), 0.8)))))
+    gy = y; y = y - drop
+    d.ellipse((x - 40 * s, gy - 8 * s, x + 40 * s, gy + 8 * s), fill=(0, 0, 0, int(60 * max(0.2, 1 - drop / (300 * s)))))
     d.rounded_rectangle((x - 26 * s, y - 60 * s, x - 10 * s, y), radius=int(5 * s), fill=G, outline=D, width=3)
     d.rounded_rectangle((x + 10 * s, y - 60 * s, x + 26 * s, y), radius=int(5 * s), fill=G, outline=D, width=3)
-    by = y + bob
+    by = y + bob * 8 * s - shrug * 6 * s
     d.rounded_rectangle((x - 40 * s, by - 140 * s, x + 40 * s, by - 55 * s), radius=int(14 * s), fill=G, outline=D, width=3)
     d.rounded_rectangle((x - 18 * s, by - 118 * s, x + 18 * s, by - 92 * s), radius=int(5 * s), fill=OR, outline=D, width=2)
-    hy = by - shrug * 8 * s; tilt = shrug * 10 * s
-    d.rounded_rectangle((x - 34 * s + tilt, hy - 205 * s, x + 34 * s + tilt, hy - 148 * s), radius=int(16 * s), fill=G, outline=D, width=3)
-    d.line((x + tilt, hy - 205 * s, x + tilt, hy - 228 * s), fill=D, width=3)
-    d.ellipse((x + tilt - 7 * s, hy - 240 * s, x + tilt + 7 * s, hy - 226 * s), fill=OR, outline=D, width=2)
-    for ex in (-14, 14): d.ellipse((x + tilt + (ex - 7) * s, hy - 186 * s, x + tilt + (ex + 7) * s, hy - 172 * s), fill=(40, 44, 54, 255))
-    d.arc((x + tilt - 12 * s, hy - 172 * s, x + tilt + 12 * s, hy - 158 * s), 200, 340, fill=D, width=3)
-    # arms: from working pose to shrug (both forearms up and out)
-    def arm(side, ax, ay):
-        sx, sy = x + side * 40 * s, by - 120 * s
-        d.line((sx, sy, ax, ay), fill=D, width=int(7 * s))
-    rx0, ry0 = x + 66 * s, by - 84 * s + dig * 26 * s
-    arm(1, rx0 + (x + 78 * s - rx0) * shrug, ry0 + (by - 160 * s - ry0) * shrug)
-    lx0, ly0 = x - 60 * s, by - 90 * s
-    arm(-1, lx0 + (x - 78 * s - lx0) * shrug, ly0 + (by - 160 * s - ly0) * shrug)
-    if shrug > 0.5:
-        for side in (-1, 1): d.ellipse((x + side * 78 * s - 9 * s, by - 172 * s, x + side * 78 * s + 9 * s, by - 154 * s), fill=G, outline=D, width=2)
-    # shovel: held and pushed down, then bent and lying on the ground
-    if bend < 1:
-        k = bend; dx = 70 * s; top = by - 150 * s + dig * 26 * s; bot = y - 20 * s + dig * 22 * s
-        mid = (top + bot) / 2; kink = k * 34 * s
-        d.line((x + dx, top, x + dx + kink, mid), fill=WOOD + (0,) if False else WOOD, width=int(7 * s))
-        d.line((x + dx + kink, mid, x + dx + kink * 0.3, bot), fill=WOOD, width=int(7 * s))
-        bx = x + dx + kink * 0.3; d.polygon([(bx - 18 * s, bot - 4 * s), (bx + 18 * s, bot - 4 * s), (bx + 14 * s, bot + 26 * s), (bx, bot + 36 * s), (bx - 14 * s, bot + 26 * s)], fill=STL, outline=D)
+    hx = x + look * 10 * s - shrug * 6 * s; hy = by + look * 6 * s - shrug * 4 * s
+    d.rounded_rectangle((hx - 34 * s, hy - 205 * s, hx + 34 * s, hy - 148 * s), radius=int(16 * s), fill=G, outline=D, width=3)
+    d.line((hx, hy - 205 * s, hx, hy - 228 * s), fill=D, width=3)
+    d.ellipse((hx - 7 * s, hy - 240 * s, hx + 7 * s, hy - 226 * s), fill=OR, outline=D, width=2)
+    ey = hy - 179 * s + look * 6 * s
+    for ex in (-14, 14): d.ellipse((hx + (ex - 7 + look * 4) * s, ey - 7 * s, hx + (ex + 7 + look * 4) * s, ey + 7 * s), fill=(40, 44, 54, 255))
+    if shrug > 0.3 or look > 0.5: d.arc((hx - 12 * s, hy - 172 * s, hx + 12 * s, hy - 158 * s), 200, 340, fill=D, width=3)
+    else: d.line((hx - 10 * s, hy - 164 * s, hx + 10 * s, hy - 164 * s), fill=D, width=3)
+    # shovel and right arm
+    sx = x + 70 * s; top = by - 150 * s - lift * 60 * s; bot = gy - 20 * s - lift * 60 * s
+    if not dropped:
+        kink = bend * 30 * s; mid = top + (bot - top) * 0.55
+        d.line((sx, top, sx, mid), fill=WOOD, width=int(7 * s))
+        d.line((sx, mid, sx + kink, bot - bend * 8 * s), fill=WOOD, width=int(7 * s))
+        bx, bb = sx + kink, bot - bend * 8 * s
+        d.polygon([(bx - 18 * s, bb - 4 * s), (bx + 18 * s, bb - 4 * s), (bx + 14 * s, bb + 26 * s), (bx, bb + 36 * s), (bx - 14 * s, bb + 26 * s)], fill=STL, outline=D)
+        hand = (sx - 4 * s, top + 60 * s)
     else:
-        gy = y + 6 * s; gx = x + 60 * s
-        d.line((gx, gy, gx + 100 * s, gy - 6 * s), fill=WOOD, width=int(7 * s)); d.line((gx + 100 * s, gy - 6 * s, gx + 130 * s, gy - 30 * s), fill=WOOD, width=int(7 * s))
-        d.polygon([(gx - 34 * s, gy - 14 * s), (gx, gy - 14 * s), (gx, gy + 14 * s), (gx - 34 * s, gy + 10 * s)], fill=STL, outline=D)
+        lx = x + 70 * s
+        d.line((lx, gy + 4 * s, lx + 70 * s, gy - 2 * s), fill=WOOD, width=int(7 * s)); d.line((lx + 70 * s, gy - 2 * s, lx + 96 * s, gy - 24 * s), fill=WOOD, width=int(7 * s))
+        d.polygon([(lx + 92 * s, gy - 40 * s), (lx + 120 * s, gy - 22 * s), (lx + 108 * s, gy - 4 * s), (lx + 84 * s, gy - 14 * s)], fill=STL, outline=D)
+        hand = (x + 62 * s, by - 86 * s)
+    def arm(side, ax, ay): d.line((x + side * 40 * s, by - 120 * s, ax, ay), fill=D, width=int(7 * s))
+    rx = hand[0] + (x + 80 * s - hand[0]) * shrug; ry = hand[1] + (by - 165 * s - hand[1]) * shrug
+    arm(1, rx, ry)
+    lx0, ly0 = x - 60 * s, by - 90 * s                                   # left arm stays at the side
+    arm(-1, lx0 + (x - 80 * s - lx0) * shrug, ly0 + (by - 165 * s - ly0) * shrug)
+    if shrug > 0.4:
+        for side in (-1, 1):
+            cx_ = x + side * 80 * s; d.ellipse((cx_ - 9 * s, by - 174 * s, cx_ + 9 * s, by - 156 * s), fill=G, outline=D, width=2)
+    if spark > 0:                                                   # impact: short white lines at the blade tip
+        tx, ty = sx + bend * 30 * s, gy + 14 * s
+        for ang in (-150, -115, -65, -30):
+            a = np.radians(ang); r0, r1 = 14 * s, (14 + 26 * spark) * s
+            d.line((tx + np.cos(a) * r0, ty + np.sin(a) * r0, tx + np.cos(a) * r1, ty + np.sin(a) * r1), fill=(255, 255, 255, int(255 * (1 - spark * 0.6))), width=max(2, int(3 * s)))
     if shrug > 0.6:
-        f = pf.F(int(56 * s * 0.7)); d.text((x + tilt + 52 * s, hy - 250 * s), "?", font=f, fill=(255, 255, 255, int(255 * min(1, (shrug - 0.6) / 0.3))), anchor='mm', stroke_width=3, stroke_fill=(15, 15, 15, 255))
+        f = pf.F(int(40 * s)); d.text((hx + 56 * s, hy - 250 * s), "?", font=f, fill=(255, 255, 255, int(255 * min(1, (shrug - 0.6) / 0.3))), anchor='mm', stroke_width=3, stroke_fill=(15, 15, 15, 255))
     return rgba(im)
 
 # ---------- build all layers and page timelines ----------
@@ -318,14 +327,24 @@ def build():
         n = 0 if t < 1.2 else 1 if t < 1.6 else 2 if t < 2.0 else 3
         return img, [(ticks[n], ease((t - 0.4) / 0.4), (1 - ease((t - 0.4) / 0.4)) * 30)], []
     def ending(t, prev):
+        # title and robot first; then two tries with the shovel, it bends, the robot looks at it, drops it, shrugs
         img = mix(prev, end_base_norobot, ease(t / 0.6))
         drop = (1 - back((t - 0.3) / 0.6)) * 300 * rs
-        dig = 0.0
-        if 1.0 <= t < 2.2: dig = abs(np.sin((t - 1.0) / 1.2 * 2 * np.pi))
-        bend = ease((t - 2.2) / 0.25) if t < 2.45 else 1.0
-        if 2.2 <= t < 2.45: bend = ease((t - 2.2) / 0.25) * 0.99
-        shrug = ease((t - 2.5) / 0.5)
-        rob = robot_layer(rx, ry, rs, dig=dig, bend=bend, shrug=shrug, drop=drop)
+        def stroke(t0):                                     # raise, then stab down; returns lift, hit flash
+            if t < t0: return 0.0, 0.0
+            u = t - t0
+            if u < 0.35: return ease(u / 0.35), 0.0
+            if u < 0.47: return 1 - ease((u - 0.35) / 0.12), 0.0
+            return 0.0, max(0.0, 1 - (u - 0.47) / 0.3)
+        l1, s1 = stroke(1.1) if t < 1.9 else (0.0, 0.0)
+        l2, s2 = stroke(1.9)
+        lift = l1 if t < 1.9 else l2; spark = max(s1, s2)
+        bob = 1.0 if (1.57 < t < 1.75 or 2.37 < t < 2.55) else 0.0
+        bend = ease((t - 2.37) / 0.2)
+        look = ease((t - 2.7) / 0.25) * (1 - ease((t - 3.3) / 0.2))
+        dropped = t > 3.3
+        shrug = ease((t - 3.4) / 0.4)
+        rob = robot_layer(rx, ry, rs, lift=lift, bend=bend, dropped=dropped, look=look, shrug=shrug, drop=drop, spark=spark, bob=bob)
         return img, [(rob, ease((t - 0.3) / 0.15), 0)], []
     def endcard(t, prev):
         img = prev * (1 - 0.6 * ease(t / 0.5))

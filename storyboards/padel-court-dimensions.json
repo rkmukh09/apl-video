@@ -11,7 +11,7 @@
   "1. Hook + court",
   "View frames",
   "Sunset backyard in perspective: terracotta court with glass walls on a green lawn, hills and cypress trees behind.",
-  "Title: How much space does a padel court need?\nCaption: Regulation court 65'7\" x 32'10\"\nLabels: 32'10\" · 65'7\"",
+  "Title: How much space does a padel court need?\nCaption: Regulation court: 65'7\" x 32'10\"\nLabels: 32'10\" · 65'7\"",
   "How much space does a padel court need?",
   ""
  ],
@@ -19,7 +19,7 @@
   "2. Concrete pad",
   "View frames",
   "The concrete pad appears as a stone band around the court.",
-  "Title: Concrete pad: 36' x 69'\nCaption: Includes perimeter ring beam to anchor the court\nLabels: 36' · 69'",
+  "Title: Concrete pad: 36' x 69'\nCaption: Includes the ring beam that anchors the court\nLabels: 36' · 69'",
   "The concrete pad you build on should be thirty-six by sixty-nine feet. That includes the perimeter beam that anchors the court.",
   ""
  ],
@@ -27,7 +27,7 @@
   "3. 48' x 81' total",
   "View frames",
   "A pale clearance zone with a dashed edge appears around the pad, with 6' labels.",
-  "Title: Recommend 48’ x 81’ total space\nSub-line: About 6' around for installation and easy player access\nLabels: 6' · 6' · 6'",
+  "Title: Total space: 48’ x 81’\nSub-line: About 6' around for installation and easy player access\nLabels: 6' · 6' · 6'",
   "We recommend six feet clear on all sides. That gives space for installation machinery and easy access for players.",
   ""
  ],
@@ -35,7 +35,7 @@
   "4. Tip 1: setback",
   "View frames",
   "Dashed yellow property line beside the clearance zone, with a short line showing the gap.",
-  "Title: Tip 1\nCaption: Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
+  "Title: Tip 1\nCaption: Check your town's setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
   "Check your town’s setback rules: how far the court has to be from property lines. That decides where you can place the court.",
   "The dashed yellow line needs to go from the setback to the court concrete pad, not the access line."
  ],
@@ -43,7 +43,7 @@
   "5. Tip 2: orientation",
   "View frames",
   "Compass on the lawn, north pointing along the court.",
-  "Title: Tip 2\nCaption: Run it north-south to keep sun out of players' eyes\nLabels: N · S",
+  "Title: Tip 2\nCaption: Run it north-south to keep the sun out of players' eyes\nLabels: N · S",
   "Run the court north-south to keep the sun out of players' eyes.",
   ""
  ],
@@ -67,7 +67,7 @@
   "8. AI ending + CTA",
   "View frames",
   "Same scene. A small robot with a shovel stands beside the court, looking puzzled.",
-  "Title: AI can’t build a court\nCaption: Get a free court assessment\nSub-line: americanpadellabs.com",
+  "Title: AI can't build a court\nCaption: Get a free court assessment\nSub-line: americanpadellabs.com",
   "AI can’t build a court.",
   ""
  ]
