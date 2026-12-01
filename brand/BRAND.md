@@ -42,8 +42,8 @@ Sources: americanpadellabs.com (Nov 2026) and instagram.com/americanpadellabs (v
 
 ## Formats and safe zones (Nov 24, 2026)
 Every still/video is made in four formats by render/styles/pages_fmt.py (FMT=reel|feed|square|wide):
-- reel 1080x1920 (Instagram Reels/Stories, TikTok, YouTube Shorts): text only inside x 65-960, y 270-1248 (Meta Ads Guide margins: top 270, bottom 672, sides 65, right rail 120). Caption block sits at the top.
+- reel 1080x1920 (Instagram Reels/Stories, TikTok, YouTube Shorts, X): text only inside x 65-960, y 270-1248 (Meta Ads Guide margins: top 270, bottom 672, sides 65, right rail 120). Caption block sits at the top.
 - feed 1080x1350 (Instagram/LinkedIn feed): 60 px margins, title top, caption bottom.
 - square 1080x1080: 60 px margins, title top, caption bottom.
-- wide 1920x1080 (YouTube, LinkedIn, X): 96/60 px margins, text column on the left, court on the right.
+- wide 1920x1080 (YouTube, LinkedIn): 96/60 px margins, text column on the left, court on the right.
 No text panels: white text with a soft shadow straight on the scene. One key takeaway per page.
