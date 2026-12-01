@@ -262,6 +262,7 @@ def pg_slope():
         ang=math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0])
         for s in (-0.45,0.45): d.line((p[1][0],p[1][1],p[1][0]-30*math.cos(ang+s),p[1][1]-30*math.sin(ang+s)),fill=(255,255,255,255),width=6)
     return page(walls(court(scene())),"Tips before you build","3. Slope the slab 0.5-0.7%","From one short end to the other, so water drains",ex)
+LIT=None; TICKS=3   # animation states for the video (all on / 3 ticks in stills)
 def pg_lights():
     # Curved light arms mounted on the court's own side columns where the glass ends (Raj's mockup, Nov 30).
     a=walls(court(scene()))
@@ -274,7 +275,8 @@ def pg_lights():
     glow=np.zeros((H,W),np.float32)
     cols=[(sx*hw,sy*(hl-4*M)) for sx in (-1,1) for sy in (-1,1)]
     STEEL=(46,50,58)
-    for x,y in cols:
+    for li,(x,y) in enumerate(cols):
+        on=LIT is None or li in LIT   # video: lamps switch on one by one
         sx=1 if x>0 else -1
         pts=[]
         for k in range(21):
@@ -282,12 +284,12 @@ def pg_lights():
             pts.append(up(x+dx,y,h))
         cv2.polylines(a,[np.int32(np.array(pts)*4)],False,(150,156,168),max(4,int(7*SC)),cv2.LINE_AA,shift=2)
         gp=P([(x-sx*7.0,y)])[0]; hx0,hy0=pts[-1]   # light pool on the court under each lamp, plus a soft beam
-        cv2.ellipse(glow,(int(gp[0]),int(gp[1])),(int(130*SC),int(60*SC)),0,0,360,1.0,-1)
-        cv2.fillConvexPoly(glow,np.int32([(hx0-14*SC,hy0),(hx0+14*SC,hy0),(gp[0]+110*SC,gp[1]),(gp[0]-110*SC,gp[1])]),0.35)
+        if on: cv2.ellipse(glow,(int(gp[0]),int(gp[1])),(int(130*SC),int(60*SC)),0,0,360,1.0,-1)
+        if on: cv2.fillConvexPoly(glow,np.int32([(hx0-14*SC,hy0),(hx0+14*SC,hy0),(gp[0]+110*SC,gp[1]),(gp[0]-110*SC,gp[1])]),0.35)
         hx,hy=pts[-1]; s=SC
-        cv2.rectangle(a,(int(hx-22*s),int(hy-9*s)),(int(hx+22*s),int(hy+9*s)),(245,242,230),-1); cv2.rectangle(a,(int(hx-22*s),int(hy-9*s)),(int(hx+22*s),int(hy+9*s)),STEEL,3)
+        cv2.rectangle(a,(int(hx-22*s),int(hy-9*s)),(int(hx+22*s),int(hy+9*s)),(245,242,230) if on else (110,114,125),-1); cv2.rectangle(a,(int(hx-22*s),int(hy-9*s)),(int(hx+22*s),int(hy+9*s)),STEEL,3)
         g=np.zeros((H,W),np.float32); cv2.circle(g,(int(hx),int(hy+10*s)),int(34*SC)+4,1,-1); g=cv2.GaussianBlur(g,(0,0),16)[...,None]
-        a[:]=a*(1-g*0.65)+np.array((255,245,210))*g*0.65
+        if on: a[:]=a*(1-g*0.65)+np.array((255,245,210))*g*0.65
     glow=cv2.GaussianBlur(glow,(0,0),28*SC)[...,None]
     a[:]=a+(np.array((255,240,200))-a)*np.clip(glow,0,1)*0.6
     cx,cy=cols[3]; ub=P([(cx+(PAD[0]/2-hw)+{'reel':8,'wide':10}.get(FMT,16),cy+10)])[0]; s=SC   # farther from the court (Raj, Nov 30)
@@ -309,7 +311,7 @@ def clipboard(img,cx,cy,sc):
     for k,t in enumerate(CHECK):
         y=int(64*sc+k*62*sc); x=int(34*sc); bx=int(26*sc)
         d.rounded_rectangle((x,y,x+bx,y+bx),radius=4,outline=(60,60,60,255),width=3)
-        if k<3: d.line([(x+5*sc,y+bx*0.55),(x+bx*0.42,y+bx-6*sc),(x+bx+8*sc,y-8*sc)],fill=TERRA+(255,),width=max(3,int(6*sc)),joint='curve')
+        if k<TICKS: d.line([(x+5*sc,y+bx*0.55),(x+bx*0.42,y+bx-6*sc),(x+bx+8*sc,y-8*sc)],fill=TERRA+(255,),width=max(3,int(6*sc)),joint='curve')
         d.text((x+bx+int(14*sc),y+bx//2),t,font=f,fill=(50,46,42,255),anchor='lm')
     cb=cb.rotate(-6,expand=True,resample=Image.BICUBIC)
     img.alpha_composite(cb,(int(cx-cb.width/2),int(cy-cb.height/2)))
@@ -320,7 +322,7 @@ def pg_cta1():
         elif FMT=='square': clipboard(img,C['safe'][0]+105,560,0.7)
         else: clipboard(img,1730,560,0.85)
     return page(walls(court(scene())),"Tip 4","Permit rules vary by city","We plan this early to avoid costly redesigns",ex)
-def pg_cta2(): return page(walls(court(scene())),"Get a free court-fit assessment","americanpadellabs.com")
+def pg_cta2(): return page(walls(court(scene())),"Get a free court assessment","americanpadellabs.com")
 def pg_tips_title(): return page(walls(court(scene())),"Tips before you build",None,None)
 def robot(img,x,y,sc):
     # small generic robot holding a shovel, standing on the grass, looking at the court
@@ -344,7 +346,7 @@ def pg_ai_end():
         gx,gy=P([(-2,14)])[0]   # on the court, center of frame (Raj, Nov 30)
         sc={'reel':1.5,'feed':1.2,'square':0.95,'wide':1.2}[FMT]
         robot(img,int(gx),int(gy),sc)
-    return page(a,"AI can’t build a court","Get a free court-fit assessment","americanpadellabs.com",ex)   # CTA and AI ending combined (Raj, Nov 30)
+    return page(a,"AI can’t build a court","Get a free court assessment","americanpadellabs.com",ex)   # CTA and AI ending combined (Raj, Nov 30)
 PAGES={'055_tips':pg_tips_title,'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
        '07_orientation':pg_orient,'09_lights':pg_lights,'10_cta_permits':pg_cta1,'11_cta_help':pg_cta2,'12_ai':pg_ai_end}
 if __name__=='__main__':
