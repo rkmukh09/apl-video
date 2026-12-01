@@ -301,8 +301,31 @@ def pg_cta1():
     return page(walls(court(scene())),"Permit rules vary by city or county","We plan this early to avoid costly redesigns",None,ex)
 def pg_cta2(): return page(walls(court(scene())),"Get a free court-fit assessment","americanpadellabs.com")
 def pg_tips_title(): return page(walls(court(scene())),"Tips before you build",None,None)
+def robot(img,x,y,sc):
+    # small generic robot holding a shovel, standing on the grass, looking at the court
+    d=ImageDraw.Draw(img,'RGBA'); s=sc; G=(205,210,218,255); D=(60,64,74,255)
+    d.ellipse((x-40*s,y-8*s,x+40*s,y+8*s),fill=(0,0,0,60))                        # shadow
+    d.rounded_rectangle((x-26*s,y-60*s,x-10*s,y),radius=int(5*s),fill=G,outline=D,width=3)   # legs
+    d.rounded_rectangle((x+10*s,y-60*s,x+26*s,y),radius=int(5*s),fill=G,outline=D,width=3)
+    d.rounded_rectangle((x-40*s,y-140*s,x+40*s,y-55*s),radius=int(14*s),fill=G,outline=D,width=3)  # body
+    d.rounded_rectangle((x-18*s,y-118*s,x+18*s,y-92*s),radius=int(5*s),fill=(240,150,90,255),outline=D,width=2)
+    d.rounded_rectangle((x-34*s,y-205*s,x+34*s,y-148*s),radius=int(16*s),fill=G,outline=D,width=3) # head
+    d.line((x,y-205*s,x,y-228*s),fill=D,width=3); d.ellipse((x-7*s,y-240*s,x+7*s,y-226*s),fill=(240,150,90,255),outline=D,width=2)
+    for ex in (-14,14): d.ellipse((x+(ex-7)*s,y-186*s,x+(ex+7)*s,y-172*s),fill=(40,44,54,255))
+    d.arc((x-12*s,y-172*s,x+12*s,y-158*s),200,340,fill=D,width=3)              # puzzled mouth
+    d.line((x+40*s,y-120*s,x+66*s,y-84*s),fill=D,width=int(7*s))                 # arm
+    d.line((x+70*s,y-150*s,x+70*s,y-20*s),fill=(150,104,64,255),width=int(7*s))  # shovel handle
+    d.polygon([(x+52*s,y-24*s),(x+88*s,y-24*s),(x+84*s,y+6*s),(x+70*s,y+16*s),(x+56*s,y+6*s)],fill=(150,156,168,255),outline=D)
+    d.line((x-40*s,y-120*s,x-60*s,y-90*s),fill=D,width=int(7*s))
+def pg_ai_end():
+    a=walls(court(scene()))
+    def ex(img,d):
+        gx,gy=P([(PAD[0]/2+7,PAD[1]/2-6)])[0]
+        sc={'reel':1.35,'feed':1.1,'square':0.85,'wide':1.1}[FMT]
+        robot(img,int(gx),int(gy),sc)
+    return page(a,"AI helped make this video","But AI can't build a court",None,ex)
 PAGES={'055_tips':pg_tips_title,'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
-       '07_orientation':pg_orient,'09_lights':pg_lights,'10_cta_permits':pg_cta1,'11_cta_help':pg_cta2}
+       '07_orientation':pg_orient,'09_lights':pg_lights,'10_cta_permits':pg_cta1,'11_cta_help':pg_cta2,'12_ai':pg_ai_end}
 if __name__=='__main__':
     import sys
     out=f'/home/claude/video/pages/{FMT}'; os.makedirs(out,exist_ok=True)
