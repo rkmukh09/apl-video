@@ -3,22 +3,22 @@
   "Page",
   "Frames (all 4 formats)",
   "Visual",
-  "On-screen text (proposed; edit here)",
-  "Talk track (proposed)",
+  "On-screen text (final)",
+  "Talk track (not used: final video has no voiceover)",
   "Changes"
  ],
  [
   "1. Hook + court",
   "View frames",
-  "Sunset backyard in perspective: terracotta court with glass walls on a green lawn, hills and cypress trees behind.",
-  "Title: How much space does a padel court need?\nCaption: Regulation court: 65'7\" x 32'10\"\nLabels: 32'10\" · 65'7\"",
+  "Sunset backyard, empty lawn. The court gets built: pad area dug out, concrete poured, turf laid, steel rises, glass goes in. Then 32'10\" and 65'7\" count up (width first) and a ball bounces around the court.",
+  "Title: How much space does a padel court need?\nCaption: Regulation court: 32'10\" x 65'7\"\nLabels: 32'10\" · 65'7\"",
   "How much space does a padel court need?",
   ""
  ],
  [
   "2. Concrete pad",
   "View frames",
-  "The concrete pad appears as a stone band around the court.",
+  "The concrete pad fades in as a stone band around the court. 36' then 69' count up.",
   "Title: Concrete pad: 36' x 69'\nCaption: Includes the ring beam that anchors the court\nLabels: 36' · 69'",
   "The concrete pad you build on should be thirty-six by sixty-nine feet. That includes the perimeter beam that anchors the court.",
   ""
@@ -26,23 +26,23 @@
  [
   "3. 48' x 81' total",
   "View frames",
-  "A pale clearance zone with a dashed edge appears around the pad, with 6' labels.",
-  "Title: Total space: 48’ x 81’\nSub-line: About 6' around for installation and easy player access\nLabels: 6' · 6' · 6'",
+  "The dashed clearance outline draws itself around the pad, the zone fills in, and the four 6' labels count up.",
+  "Title: Plan for 48' x 81' total\nSub-line: About 6' around for installation and easy player access\nLabels: 6' · 6' · 6' · 6'",
   "We recommend six feet clear on all sides. That gives space for installation machinery and easy access for players.",
   ""
  ],
  [
   "4. Tip 1: setback",
   "View frames",
-  "Dashed yellow property line beside the clearance zone, with a short line showing the gap.",
+  "The clearance zone fades away. A dashed yellow property line draws top to bottom, then a white line shows the setback from the court to the property line.",
   "Title: Tip 1\nCaption: Check your town's setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
   "Check your town’s setback rules: how far the court has to be from property lines. That decides where you can place the court.",
-  "The dashed yellow line needs to go from the setback to the court concrete pad, not the access line."
+  ""
  ],
  [
   "5. Tip 2: orientation",
   "View frames",
-  "Compass on the lawn, north pointing along the court.",
+  "The sun moves across the sky east to west while the compass swings round to north-south along the court.",
   "Title: Tip 2\nCaption: Run it north-south to keep the sun out of players' eyes\nLabels: N · S",
   "Run the court north-south to keep the sun out of players' eyes.",
   ""
@@ -50,7 +50,7 @@
  [
   "6. Tip 3: lights",
   "View frames",
-  "Four curved light arms mounted on the court's side columns, as in Raj's mockup. A utility box with a dashed line to the nearest column.",
+  "Dusk falls. Four curved light arms on the side columns switch on one by one, a short rally plays, then a utility box appears with a dashed line to the nearest column.",
   "Title: Tip 3\nCaption: Want lights?\nSub-line: Plan access to your utility box\nLabel: utility box",
   "If you want lights, plan access to your utility box.",
   ""
@@ -59,14 +59,14 @@
   "7. Tip 4: permits",
   "View frames",
   "A clipboard checklist beside the court. Items tick off one by one; Approved stays open.",
-  "Title: Tip 4\nCaption: Permit rules vary by city\nCaption: We plan this early to avoid costly redesigns\nChecklist (proposed): Site plan · Permit drawings · City review · Approved",
+  "Title: Tip 4\nCaption: Permit rules vary by city\nCaption: We plan this early to avoid costly redesigns\nChecklist: Site plan · Permit drawings · City review · Approved",
   "Permit requirements vary by county and city. Planning early avoids costly redesigns later.",
   ""
  ],
  [
   "8. AI ending + CTA",
   "View frames",
-  "Same scene. A small robot with a shovel stands beside the court, looking puzzled.",
+  "The robot drops onto the court with the title, tries to dig twice, the shovel bends, it drops it and shrugs. Then the CTA, then a logo end card.",
   "Title: AI can't build a court\nCaption: Get a free court assessment\nSub-line: americanpadellabs.com",
   "AI can’t build a court.",
   ""
