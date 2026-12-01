@@ -48,8 +48,9 @@ def scene():
     y=(np.arange(H,dtype=np.float32)/hz)[:,None,None]
     a[:]=np.array((226,98,118),np.float32)*(1-y*0.95).clip(0,1)+np.array((255,192,112),np.float32)*(y*0.95).clip(0,1)
     yy,xx=np.mgrid[0:H,0:W]; sx=C['cx']; d=np.hypot(xx-sx,yy-(hz-40))
-    a+=(np.exp(-(d/(0.34*hz))**2)*60)[...,None]*np.array([1,0.85,0.5]); sun=(d<0.1*hz).astype(np.float32)
-    a=a*(1-sun[...,None])+np.array((255,236,190))*sun[...,None]
+    if not NOSUN:
+        a+=(np.exp(-(d/(0.34*hz))**2)*60)[...,None]*np.array([1,0.85,0.5]); sun=(d<0.1*hz).astype(np.float32)
+        a=a*(1-sun[...,None])+np.array((255,236,190))*sun[...,None]
     for k,(fx,fy,sxr,syr) in enumerate([] if NOCLOUD else [(0.2,0.43,0.24,0.09),(0.8,0.31,0.21,0.08),(0.6,0.62,0.28,0.07)]):
         cx_,cy_=fx*W,fy*hz; sx_,sy_=sxr*max(W,1080),syr*hz
         g=np.exp(-(((xx-cx_)/sx_)**2+((yy-cy_)/sy_)**2))+0.35*lf(4,40+k)*np.exp(-(((xx-cx_)/(sx_*1.3))**2+((yy-cy_)/(sy_*1.6))**2))
@@ -77,7 +78,8 @@ AZ=0.0
 def P(pts): return cv2.perspectiveTransform(np.float32(pts)[None],Hm)[0]
 def R(w,l): return P([(-w/2,-l/2),(w/2,-l/2),(w/2,l/2),(-w/2,l/2)])
 def ppf(x,y): p=P([(x-0.5,y),(x+0.5,y)]); return float(np.linalg.norm(p[1]-p[0]))
-def up(x,y,h): b=P([(x,y)])[0]; return (float(b[0]),float(b[1]-h*ppf(x,y)))
+UPSCALE=1.0; NOGLASS=False; NOSUN=False; LBL_REC=None   # video build-sequence states
+def up(x,y,h): b=P([(x,y)])[0]; return (float(b[0]),float(b[1]-h*UPSCALE*ppf(x,y)))
 def fillR(a,poly,col,al):
     m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[np.int32(poly)],255,cv2.LINE_AA); mm=(m/255.0*al)[...,None]; return a*(1-mm)+np.array(col)*mm
 def court(a,pad=True,clear=False):
@@ -98,6 +100,7 @@ def walls(a):
     STEEL=(46,50,58); MESH=(62,68,78)
     def band(p0,p1,lo,hi,kind):
         b=[up(*p0,lo),up(*p1,lo),up(*p1,hi),up(*p0,hi)]
+        if kind=='glass' and NOGLASS: return
         o=a.copy(); col=(205,228,242) if kind=='glass' else MESH; al=0.30 if kind=='glass' else 0.10
         cv2.fillPoly(o,[np.int32(b)],col,cv2.LINE_AA); a[:]=a*(1-al)+o*al
         if kind=='glass':
@@ -117,7 +120,7 @@ def walls(a):
         for k in range(n):
             q0=(p0[0]+(p1[0]-p0[0])*k/n,p0[1]+(p1[1]-p0[1])*k/n); q1=(p0[0]+(p1[0]-p0[0])*(k+1)/n,p0[1]+(p1[1]-p0[1])*(k+1)/n)
             band(q0,q1,0,h,'glass')
-            u0=P([q1])[0]; u1=up(*q1,h); cv2.line(a,(int(u0[0]),int(u0[1])),(int(u1[0]),int(u1[1])),(225,235,242),1,cv2.LINE_AA)
+            if not NOGLASS: u0=P([q1])[0]; u1=up(*q1,h); cv2.line(a,(int(u0[0]),int(u0[1])),(int(u1[0]),int(u1[1])),(225,235,242),1,cv2.LINE_AA)
     def back(y):
         glass_panels((-hw,y),(hw,y),5,G); band((-hw,y),(hw,y),G,TOP,'mesh')
         beam((-hw,y),(hw,y),G); beam((-hw,y),(hw,y),TOP)
@@ -210,6 +213,7 @@ LBLF=lambda: F(max(28,int(42*SC)))   # one label size everywhere (Raj, Nov 30)
 LBL_ONLY=None; LBL_N=[0]   # video: draw only some labels so they can appear in order
 def lbl(d,s,xy,size=None):
     n=LBL_N[0]; LBL_N[0]+=1
+    if LBL_REC is not None: LBL_REC.append((s,xy))
     if LBL_ONLY is None or n in LBL_ONLY: stxt(d,s,xy,LBLF())
 w,l=COURT
 def pg_hook():
@@ -217,7 +221,7 @@ def pg_hook():
     def ex(img,d):
         p=P([(-w/2,l/2+3),(w/2,l/2+3)]); lbl(d,"32'10\"",tuple(p.mean(0)+[0,20*SC]))
         q=P([(w/2+4,-l/2),(w/2+4,l/2)]); lbl(d,"65'7\"",tuple(q.mean(0)+[55*SC,0]))
-    return page(walls(court(scene(),pad=False)),"How much space does a padel court need?","Regulation court: 32'10\" x 65'7\"",None,ex)
+    return page(walls(court(scene())),"How much space does a padel court need?","Regulation court: 32'10\" x 65'7\"",None,ex)
 def pg_court():
     def ex(img,d):
         p=P([(-w/2,l/2+3),(w/2,l/2+3)]); lbl(d,"32'10\"",tuple(p.mean(0)+[0,20*SC]))
