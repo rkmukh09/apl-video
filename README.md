@@ -3,7 +3,7 @@
 Explainer videos for American Padel Labs, made from resource-center articles on americanpadellabs.com.
 
 ## How a video gets made
-1. **Storyboard.** Each video starts as a storyboard table in the SEO blog Google Doc (tab "6. LinkedIn, X, and video"): scene, length, frame, on screen, talk track, changes. A copy lives in `storyboards/<slug>.json`. Every fact comes from the live article.
+1. **Storyboard.** Each video starts as a storyboard table in the SEO blog Google Doc (tab "6. Infographics"): scene, length, frame, on screen, talk track, changes. A copy lives in `storyboards/<slug>.json`. Every fact comes from the live article.
 2. **Review frames.** One still per scene is rendered and linked in the table before the full render.
 3. **Render.** `render/` draws every frame in Python (Pillow + OpenCV) and encodes with FFmpeg: 1080 x 1920 vertical first, 16:9 on request.
 4. **Voice and post.** Raj records the talk track (CapCut), or sends audio and the video is timed to it. Channel copy comes from the article-distribution skill.
