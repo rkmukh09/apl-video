@@ -207,7 +207,12 @@ def page(a,title,big,small=None,extra=None,top=0):
 LBLF=lambda: F(max(28,int(42*SC)))   # one label size everywhere (Raj, Nov 30)
 def lbl(d,s,xy,size=None): stxt(d,s,xy,LBLF())
 w,l=COURT
-def pg_hook(): return page(walls(court(scene(),pad=False)),"How much space does a padel court need?",None,None)
+def pg_hook():
+    # hook and court combined (Raj, Nov 30)
+    def ex(img,d):
+        p=P([(-w/2,l/2+3),(w/2,l/2+3)]); lbl(d,"32'10\"",tuple(p.mean(0)+[0,20*SC]))
+        q=P([(w/2+4,-l/2),(w/2+4,l/2)]); lbl(d,"65'7\"",tuple(q.mean(0)+[55*SC,0]))
+    return page(walls(court(scene(),pad=False)),"How much space does a padel court need?","Regulation court 65'7\" x 32'10\"",None,ex)
 def pg_court():
     def ex(img,d):
         p=P([(-w/2,l/2+3),(w/2,l/2+3)]); lbl(d,"32'10\"",tuple(p.mean(0)+[0,20*SC]))
@@ -222,7 +227,7 @@ def pg_total():
     a=walls(court(scene(),clear=True)); dashed(a,R(*ACC))
     def ex(img,d):
         for p in [((ACC[0]+PAD[0])/4,0),(-(ACC[0]+PAD[0])/4,0),(0,-(ACC[1]+PAD[1])/4),(0,(ACC[1]+PAD[1])/4)]: lbl(d,"6'",tuple(P([p])[0]),36)
-    return page(a,"Total space you need","Leave about 6' around the pad for machinery and easy access in and out","About 48' x 81'",ex)   # order per doc (Raj, Nov 30)
+    return page(a,"Recommend 48’ x 81’ total space",None,"About 6' around for installation and easy player access",ex)   # order per doc (Raj, Nov 30)
 def pg_steel():
     def ex(img,d):
         x,y=w/2,l/2; b=P([(x,y)])[0]; t=up(x,y,13+1/12); dx=40*SC
@@ -234,10 +239,10 @@ def pg_setback():
     a=walls(court(scene(),clear=True)); dashed(a,R(*ACC)); xl=ACC[0]/2+17
     dashed(a,P([(xl,-ACC[1]/2),(xl,ACC[1]/2)]),closed=False,col=(255,236,150),seg=18,th=5)
     def ex(img,d):
-        p0=P([(PAD[0]/2,-8)])[0]; p1=P([(xl,-8)])[0]; d.line((p0[0],p0[1],p1[0],p1[1]),fill=(255,255,255,255),width=4)   # setback measured from the concrete pad (Raj, Nov 30)
+        p0=P([(w/2,-8)])[0]; p1=P([(xl,-8)])[0]; d.line((p0[0],p0[1],p1[0],p1[1]),fill=(255,255,255,255),width=4)   # setback measured from the concrete pad (Raj, Nov 30)
         for q in (p0,p1): d.line((q[0],q[1]-12*SC,q[0],q[1]+12*SC),fill=(255,255,255,255),width=4)
         pp=P([(xl,-ACC[1]/2)])[0]; lbl(d,"property line",(min(max(pp[0],C['safe'][0]+110*SC),W-120*SC),pp[1]-30*SC),28)
-    return page(a,"Check your town’s setback rules",None,"This decides where on your property a court can go",ex)
+    return page(a,"Tip 1: Check your town’s setback rules",None,"This decides where on your property a court can go",ex)
 def pg_orient():
     def ex(img,d):
         r=60*SC
@@ -250,7 +255,7 @@ def pg_orient():
         tip=(cx+v[0]*(r-8),cy+v[1]*(r-8)); tail=(cx-v[0]*(r-8),cy-v[1]*(r-8)); s1=(cx+n[0]*16,cy+n[1]*16); s2=(cx-n[0]*16,cy-n[1]*16)
         d.polygon([tip,s1,s2],fill=TERRA+(255,)); d.polygon([tail,s1,s2],fill=(255,255,255,255))
         stxt(d,"N",(cx+v[0]*(r+28*SC),cy+v[1]*(r+28*SC)),LBLF()); stxt(d,"S",(cx-v[0]*(r+28*SC),cy-v[1]*(r+28*SC)),LBLF())
-    return page(walls(court(scene())),"Run it north-south",None,"Keeps the sun out of players' eyes",ex)
+    return page(walls(court(scene())),"Tip 2: Run it north-south",None,"Keeps the sun out of players' eyes",ex)
 def pg_slope():
     def ex(img,d):
         p=P([(-w/2-3,-l/2),(-w/2-3,l/2)]); d.line((p[0][0],p[0][1],p[1][0],p[1][1]),fill=(255,255,255,255),width=6)
@@ -289,7 +294,7 @@ def pg_lights():
     cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(170,170,165),-1); cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(90,90,90),3)
     cb=P([cols[3]])[0]; dashed(a,[(ub[0]-26*s,ub[1]-10),(cb[0],cb[1])],closed=False,col=(255,236,150),seg=14,th=4)
     def ex(img,d): lbl(d,"utility box",(ub[0],ub[1]+28*SC),28)
-    return page(a,"Want lights?",None,"Plan access to your utility box",ex)
+    return page(a,"Tip 3: Want lights?",None,"Plan access to your utility box",ex)
 CHECK=["Site plan","Permit drawings","City review","Approved"]
 def clipboard(img,cx,cy,sc):
     wd,ht=int(300*sc),int(320*sc)
@@ -312,7 +317,7 @@ def pg_cta1():
         elif FMT=='feed': clipboard(img,C['safe'][0]+130,700,0.85)
         elif FMT=='square': clipboard(img,C['safe'][0]+105,560,0.7)
         else: clipboard(img,1730,560,0.85)
-    return page(walls(court(scene())),"Permit rules vary by city or county","We plan this early to avoid costly redesigns",None,ex)
+    return page(walls(court(scene())),"Tip 4: Permit rules vary by city","We plan this early to avoid costly redesigns",None,ex)
 def pg_cta2(): return page(walls(court(scene())),"Get a free court-fit assessment","americanpadellabs.com")
 def pg_tips_title(): return page(walls(court(scene())),"Tips before you build",None,None)
 def robot(img,x,y,sc):
@@ -337,7 +342,7 @@ def pg_ai_end():
         gx,gy=P([(-2,14)])[0]   # on the court, center of frame (Raj, Nov 30)
         sc={'reel':1.5,'feed':1.2,'square':0.95,'wide':1.2}[FMT]
         robot(img,int(gx),int(gy),sc)
-    return page(a,"AI can’t build a court",None,None,ex)
+    return page(a,"AI can’t build a court","Get a free court-fit assessment","americanpadellabs.com",ex)   # CTA and AI ending combined (Raj, Nov 30)
 PAGES={'055_tips':pg_tips_title,'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
        '07_orientation':pg_orient,'09_lights':pg_lights,'10_cta_permits':pg_cta1,'11_cta_help':pg_cta2,'12_ai':pg_ai_end}
 if __name__=='__main__':
