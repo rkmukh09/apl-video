@@ -165,10 +165,10 @@ def textblock(d,title,big,small,top=0):
     T=[]   # (string, font) lines in order
     tl=title if isinstance(title,list) else ([title] if title else [])
     sm=small if isinstance(small,list) else ([small] if small else [])
-    tsz,bsz,ssz=int(74*SC),int(66*SC),int(46*SC)   # bigger captions (Raj, Nov 30)
-    if FMT=='wide': tsz,bsz,ssz=62,58,40; mw=700; cx=x0+mw/2
+    tsz=int(74*SC); bsz=ssz=int(56*SC)   # one caption size everywhere (Raj, Nov 30)
+    if FMT=='wide': tsz,bsz,ssz=62,48,48; mw=700; cx=x0+mw/2
     ttl=[(s,F(tsz)) for t in tl for s in wrap(t,tsz,800,mw)]
-    bg=[(s,F(bsz)) for s in (wrap(big,bsz,800,mw) if big else [])]
+    bg=[(s,F(bsz,700)) for s in (wrap(big,bsz,700,mw) if big else [])]
     sl=[(s,F(ssz,700)) for t in sm for s in wrap(t,ssz,700,mw)]
     def stack(lines,ytop,gap=1.25):
         y=ytop
@@ -192,7 +192,8 @@ def page(a,title,big,small=None,extra=None,top=0):
     lg=LOGO.resize((int(LOGO.width*h/LOGO.height),h),Image.LANCZOS); al=lg.getchannel('A').point(lambda v:int(v*0.85)); lg.putalpha(al)
     img.alpha_composite(lg,(int(x1-lg.width),int(y1-lg.height)))
     return img
-def lbl(d,s,xy,size=40): stxt(d,s,xy,F(max(22,int(size*SC))))
+LBLF=lambda: F(max(28,int(42*SC)))   # one label size everywhere (Raj, Nov 30)
+def lbl(d,s,xy,size=None): stxt(d,s,xy,LBLF())
 w,l=COURT
 def pg_hook(): return page(walls(court(scene(),pad=False)),"How much space does a padel court need?",None,None)
 def pg_court():
@@ -215,7 +216,7 @@ def pg_steel():
         x,y=w/2,l/2; b=P([(x,y)])[0]; t=up(x,y,13+1/12); dx=40*SC
         d.line((b[0]+dx,b[1],t[0]+dx,t[1]),fill=(255,255,255,255),width=5)
         for p in (b,t): d.line((p[0]+dx-16,p[1],p[0]+dx+16,p[1]),fill=(255,255,255,255),width=5)
-        stxt(d,"13'1\"",(t[0]+dx+18,(b[1]+t[1])/2),F(int(58*SC)),anchor='lm')
+        stxt(d,"13'1\"",(t[0]+dx+18,(b[1]+t[1])/2),LBLF(),anchor='lm')
     return page(walls(court(scene())),"Tallest steel member: 13'1\"","Glass and mesh walls on a steel frame",None,ex)
 def pg_setback():
     a=walls(court(scene(),clear=True)); dashed(a,R(*ACC)); xl=ACC[0]/2+17
@@ -235,7 +236,7 @@ def pg_orient():
         a0=P([(0,l/2)])[0]; a1=P([(0,-l/2)])[0]; v=(a1-a0)/np.linalg.norm(a1-a0); n=np.array([-v[1],v[0]])
         tip=(cx+v[0]*(r-8),cy+v[1]*(r-8)); tail=(cx-v[0]*(r-8),cy-v[1]*(r-8)); s1=(cx+n[0]*16,cy+n[1]*16); s2=(cx-n[0]*16,cy-n[1]*16)
         d.polygon([tip,s1,s2],fill=TERRA+(255,)); d.polygon([tail,s1,s2],fill=(255,255,255,255))
-        stxt(d,"N",(cx+v[0]*(r+28*SC),cy+v[1]*(r+28*SC)),F(int(36*SC))); stxt(d,"S",(cx-v[0]*(r+28*SC),cy-v[1]*(r+28*SC)),F(int(36*SC)))
+        stxt(d,"N",(cx+v[0]*(r+28*SC),cy+v[1]*(r+28*SC)),LBLF()); stxt(d,"S",(cx-v[0]*(r+28*SC),cy-v[1]*(r+28*SC)),LBLF())
     return page(walls(court(scene())),"Run it north-south",None,"Keeps the sun out of players' eyes",ex)
 def pg_slope():
     def ex(img,d):
