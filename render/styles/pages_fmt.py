@@ -222,19 +222,20 @@ def pg_total():
     a=walls(court(scene(),clear=True)); dashed(a,R(*ACC))
     def ex(img,d):
         for p in [((ACC[0]+PAD[0])/4,0),(-(ACC[0]+PAD[0])/4,0),(0,-(ACC[1]+PAD[1])/4),(0,(ACC[1]+PAD[1])/4)]: lbl(d,"6'",tuple(P([p])[0]),36)
-    return page(a,"Total space you need","About 48' x 81'","Leave about 6' around the pad for machinery and easy access in and out",ex)
+    return page(a,"Total space you need","Leave about 6' around the pad for machinery and easy access in and out","About 48' x 81'",ex)   # order per doc (Raj, Nov 30)
 def pg_steel():
     def ex(img,d):
         x,y=w/2,l/2; b=P([(x,y)])[0]; t=up(x,y,13+1/12); dx=40*SC
         d.line((b[0]+dx,b[1],t[0]+dx,t[1]),fill=(255,255,255,255),width=5)
         for p in (b,t): d.line((p[0]+dx-16,p[1],p[0]+dx+16,p[1]),fill=(255,255,255,255),width=5)
         stxt(d,"13'1\"",(t[0]+dx+18,(b[1]+t[1])/2),LBLF(),anchor='lm')
-    return page(walls(court(scene())),"Tallest steel member: 13'1\"","Glass and mesh walls on a steel frame",None,ex)
+    return page(walls(court(scene())),"Tallest steel member: 13'1\"",None,None,ex)   # caption trimmed (Raj, Nov 30)
 def pg_setback():
     a=walls(court(scene(),clear=True)); dashed(a,R(*ACC)); xl=ACC[0]/2+17
     dashed(a,P([(xl,-ACC[1]/2),(xl,ACC[1]/2)]),closed=False,col=(255,236,150),seg=18,th=5)
     def ex(img,d):
-        p0=P([(ACC[0]/2,-8)])[0]; p1=P([(xl,-8)])[0]; d.line((p0[0],p0[1],p1[0],p1[1]),fill=(255,255,255,255),width=4)
+        p0=P([(PAD[0]/2,-8)])[0]; p1=P([(xl,-8)])[0]; d.line((p0[0],p0[1],p1[0],p1[1]),fill=(255,255,255,255),width=4)   # setback measured from the concrete pad (Raj, Nov 30)
+        for q in (p0,p1): d.line((q[0],q[1]-12*SC,q[0],q[1]+12*SC),fill=(255,255,255,255),width=4)
         pp=P([(xl,-ACC[1]/2)])[0]; lbl(d,"property line",(min(max(pp[0],C['safe'][0]+110*SC),W-120*SC),pp[1]-30*SC),28)
     return page(a,"Check your town’s setback rules",None,"This decides where on your property a court can go",ex)
 def pg_orient():
