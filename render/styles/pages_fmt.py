@@ -146,7 +146,8 @@ def dashed(a,pts,closed=True,col=(255,248,230),seg=26,th=4):
         for j in range(0,n,2):
             s0=p0+(p1-p0)*j/n; s1=p0+(p1-p0)*(j+1)/n; cv2.line(a,(int(s0[0]),int(s0[1])),(int(s1[0]),int(s1[1])),col,th,cv2.LINE_AA)
 def stxt(d,s,xy,f,anchor='mm'):
-    x,y=xy; d.text((x+3,y+4),s,font=f,fill=(90,50,40,110),anchor=anchor); d.text(xy,s,font=f,fill=(255,255,255,255),anchor=anchor)
+    # white text with a slight black outline (Raj, Nov 30)
+    sw=max(2,round(f.size*0.045)); d.text(xy,s,font=f,fill=(255,255,255,255),anchor=anchor,stroke_width=sw,stroke_fill=(15,15,15,255))
 def fitf(s,size,w,maxw):
     f=F(size,w)
     while f.getbbox(s)[2]>maxw and size>18: size-=2; f=F(size,w)
@@ -245,7 +246,13 @@ def pg_slope():
 def pg_lights():
     # Curved light arms mounted on the court's own side columns where the glass ends (Raj's mockup, Nov 30).
     a=walls(court(scene()))
+    # night scene (Raj, Nov 30): dark blue grade, pale moon, a few stars
+    a=a*np.array((0.22,0.26,0.42))+np.array((6,10,26))
+    rs=np.random.default_rng(7); hz=C['hz']
+    for _ in range(int(90*W/1080)):
+        sx_,sy_=int(rs.uniform(0,W)),int(rs.uniform(0,hz*0.85)); cv2.circle(a,(sx_,sy_),int(rs.choice([1,1,2])),(235,235,255),-1,cv2.LINE_AA)
     w_,l_=COURT; hw,hl=w_/2,l_/2; M=3.2808; base=9+10/12+0.5*M
+    glow=np.zeros((H,W),np.float32)
     cols=[(sx*hw,sy*(hl-4*M)) for sx in (-1,1) for sy in (-1,1)]
     STEEL=(46,50,58)
     for x,y in cols:
@@ -254,11 +261,16 @@ def pg_lights():
         for k in range(21):
             t=k/20; h=base+(21-base)*t; dx=-sx*3.0*t**2.2      # rises, then arcs in over the court
             pts.append(up(x+dx,y,h))
-        cv2.polylines(a,[np.int32(np.array(pts)*4)],False,STEEL,max(4,int(7*SC)),cv2.LINE_AA,shift=2)
+        cv2.polylines(a,[np.int32(np.array(pts)*4)],False,(150,156,168),max(4,int(7*SC)),cv2.LINE_AA,shift=2)
+        gp=P([(x-sx*7.0,y)])[0]; hx0,hy0=pts[-1]   # light pool on the court under each lamp, plus a soft beam
+        cv2.ellipse(glow,(int(gp[0]),int(gp[1])),(int(130*SC),int(60*SC)),0,0,360,1.0,-1)
+        cv2.fillConvexPoly(glow,np.int32([(hx0-14*SC,hy0),(hx0+14*SC,hy0),(gp[0]+110*SC,gp[1]),(gp[0]-110*SC,gp[1])]),0.35)
         hx,hy=pts[-1]; s=SC
         cv2.rectangle(a,(int(hx-22*s),int(hy-9*s)),(int(hx+22*s),int(hy+9*s)),(245,242,230),-1); cv2.rectangle(a,(int(hx-22*s),int(hy-9*s)),(int(hx+22*s),int(hy+9*s)),STEEL,3)
         g=np.zeros((H,W),np.float32); cv2.circle(g,(int(hx),int(hy+10*s)),int(34*SC)+4,1,-1); g=cv2.GaussianBlur(g,(0,0),16)[...,None]
         a[:]=a*(1-g*0.65)+np.array((255,245,210))*g*0.65
+    glow=cv2.GaussianBlur(glow,(0,0),28*SC)[...,None]
+    a[:]=a+(np.array((255,240,200))-a)*np.clip(glow,0,1)*0.6
     cx,cy=cols[3]; ub=P([(cx+(PAD[0]/2-hw)+(5 if FMT=='reel' else 9),cy+6)])[0]; s=SC
     cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(170,170,165),-1); cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(90,90,90),3)
     cb=P([cols[3]])[0]; dashed(a,[(ub[0]-26*s,ub[1]-10),(cb[0],cb[1])],closed=False,col=(255,236,150),seg=14,th=4)
