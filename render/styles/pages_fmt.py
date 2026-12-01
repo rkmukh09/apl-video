@@ -222,7 +222,7 @@ def pg_setback():
     def ex(img,d):
         p0=P([(ACC[0]/2,-8)])[0]; p1=P([(xl,-8)])[0]; d.line((p0[0],p0[1],p1[0],p1[1]),fill=(255,255,255,255),width=4)
         pp=P([(xl,-ACC[1]/2)])[0]; lbl(d,"property line",(min(max(pp[0],C['safe'][0]+110*SC),W-120*SC),pp[1]-30*SC),28)
-    return page(a,"Tips before you build","1. Check your town’s setback rules","This decides where on your property a court can go",ex)
+    return page(a,"Tips before you build","Check your town’s setback rules","This decides where on your property a court can go",ex)
 def pg_orient():
     def ex(img,d):
         r=60*SC
@@ -235,7 +235,7 @@ def pg_orient():
         tip=(cx+v[0]*(r-8),cy+v[1]*(r-8)); tail=(cx-v[0]*(r-8),cy-v[1]*(r-8)); s1=(cx+n[0]*16,cy+n[1]*16); s2=(cx-n[0]*16,cy-n[1]*16)
         d.polygon([tip,s1,s2],fill=TERRA+(255,)); d.polygon([tail,s1,s2],fill=(255,255,255,255))
         stxt(d,"N",(cx+v[0]*(r+28*SC),cy+v[1]*(r+28*SC)),F(int(36*SC))); stxt(d,"S",(cx-v[0]*(r+28*SC),cy-v[1]*(r+28*SC)),F(int(36*SC)))
-    return page(walls(court(scene())),"Tips before you build","2. Run it north-south","Keeps the sun out of players' eyes",ex)
+    return page(walls(court(scene())),"Tips before you build","Run it north-south","Keeps the sun out of players' eyes",ex)
 def pg_slope():
     def ex(img,d):
         p=P([(-w/2-3,-l/2),(-w/2-3,l/2)]); d.line((p[0][0],p[0][1],p[1][0],p[1][1]),fill=(255,255,255,255),width=6)
@@ -243,18 +243,50 @@ def pg_slope():
         for s in (-0.45,0.45): d.line((p[1][0],p[1][1],p[1][0]-30*math.cos(ang+s),p[1][1]-30*math.sin(ang+s)),fill=(255,255,255,255),width=6)
     return page(walls(court(scene())),"Tips before you build","3. Slope the slab 0.5-0.7%","From one short end to the other, so water drains",ex)
 def pg_lights():
+    # Curved light arms mounted on the court's own side columns where the glass ends (Raj's mockup, Nov 30).
     a=walls(court(scene()))
-    poles=[(-PAD[0]/2-3,-l/2+4),(PAD[0]/2+3,-l/2+4),(-PAD[0]/2-3,l/2-4),(PAD[0]/2+3,l/2-4)]
-    for x,y in poles:
-        b=P([(x,y)])[0]; t=up(x,y,20); cv2.line(a,(int(b[0]),int(b[1])),(int(t[0]),int(t[1])),(52,56,64),5,cv2.LINE_AA)
-        g=np.zeros((H,W),np.float32); cv2.circle(g,(int(t[0]),int(t[1])),int(36*SC)+4,1,-1); g=cv2.GaussianBlur(g,(0,0),16)[...,None]
-        a[:]=a*(1-g*0.7)+np.array((255,245,210))*g*0.7
-    ub=P([(PAD[0]/2+(6 if FMT=='reel' else 12),l/2-14)])[0]; s=SC
+    w_,l_=COURT; hw,hl=w_/2,l_/2; M=3.2808; base=9+10/12+0.5*M
+    cols=[(sx*hw,sy*(hl-4*M)) for sx in (-1,1) for sy in (-1,1)]
+    STEEL=(46,50,58)
+    for x,y in cols:
+        sx=1 if x>0 else -1
+        pts=[]
+        for k in range(21):
+            t=k/20; h=base+(21-base)*t; dx=-sx*3.0*t**2.2      # rises, then arcs in over the court
+            pts.append(up(x+dx,y,h))
+        cv2.polylines(a,[np.int32(np.array(pts)*4)],False,STEEL,max(4,int(7*SC)),cv2.LINE_AA,shift=2)
+        hx,hy=pts[-1]; s=SC
+        cv2.rectangle(a,(int(hx-22*s),int(hy-9*s)),(int(hx+22*s),int(hy+9*s)),(245,242,230),-1); cv2.rectangle(a,(int(hx-22*s),int(hy-9*s)),(int(hx+22*s),int(hy+9*s)),STEEL,3)
+        g=np.zeros((H,W),np.float32); cv2.circle(g,(int(hx),int(hy+10*s)),int(34*SC)+4,1,-1); g=cv2.GaussianBlur(g,(0,0),16)[...,None]
+        a[:]=a*(1-g*0.65)+np.array((255,245,210))*g*0.65
+    cx,cy=cols[3]; ub=P([(cx+(PAD[0]/2-hw)+(5 if FMT=='reel' else 9),cy+6)])[0]; s=SC
     cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(170,170,165),-1); cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(90,90,90),3)
-    pl=P([poles[3]])[0]; dashed(a,[(ub[0]-26*s,ub[1]-10),(pl[0],pl[1])],closed=False,col=(255,236,150),seg=14,th=4)
+    cb=P([cols[3]])[0]; dashed(a,[(ub[0]-26*s,ub[1]-10),(cb[0],cb[1])],closed=False,col=(255,236,150),seg=14,th=4)
     def ex(img,d): lbl(d,"utility box",(ub[0],ub[1]+28*SC),28)
-    return page(a,"Tips before you build","3. Want lights?","Plan access to your utility box",ex)
-def pg_cta1(): return page(walls(court(scene())),"Permit rules vary by city or county","We plan this early to avoid costly redesigns")
+    return page(a,"Tips before you build","Want lights?","Plan access to your utility box",ex)
+CHECK=["Site plan","Permit drawings","City review","Approved"]
+def clipboard(img,cx,cy,sc):
+    wd,ht=int(300*sc),int(320*sc)
+    cb=Image.new('RGBA',(wd+20,ht+20),(0,0,0,0)); d=ImageDraw.Draw(cb)
+    d.rounded_rectangle((14,16,wd+14,ht+16),radius=int(16*sc),fill=(0,0,0,60))
+    d.rounded_rectangle((0,0,wd,ht),radius=int(16*sc),fill=(150,104,64,255))
+    d.rectangle((int(16*sc),int(30*sc),wd-int(16*sc),ht-int(14*sc)),fill=(250,246,236,255))
+    d.rounded_rectangle((wd//2-int(50*sc),-2,wd//2+int(50*sc),int(34*sc)),radius=int(8*sc),fill=(110,114,122,255))
+    f=F(max(16,int(28*sc)),700)
+    for k,t in enumerate(CHECK):
+        y=int(64*sc+k*62*sc); x=int(34*sc); bx=int(26*sc)
+        d.rounded_rectangle((x,y,x+bx,y+bx),radius=4,outline=(60,60,60,255),width=3)
+        if k<3: d.line([(x+5*sc,y+bx*0.55),(x+bx*0.42,y+bx-6*sc),(x+bx+8*sc,y-8*sc)],fill=TERRA+(255,),width=max(3,int(6*sc)),joint='curve')
+        d.text((x+bx+int(14*sc),y+bx//2),t,font=f,fill=(50,46,42,255),anchor='lm')
+    cb=cb.rotate(-6,expand=True,resample=Image.BICUBIC)
+    img.alpha_composite(cb,(int(cx-cb.width/2),int(cy-cb.height/2)))
+def pg_cta1():
+    def ex(img,d):
+        if FMT=='reel': clipboard(img,C['safe'][0]+130,1060,0.85)
+        elif FMT=='feed': clipboard(img,C['safe'][0]+130,700,0.85)
+        elif FMT=='square': clipboard(img,C['safe'][0]+105,560,0.7)
+        else: clipboard(img,1730,560,0.85)
+    return page(walls(court(scene())),"Permit rules vary by city or county","We plan this early to avoid costly redesigns",None,ex)
 def pg_cta2(): return page(walls(court(scene())),"Get a free court-fit assessment","americanpadellabs.com")
 PAGES={'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
        '07_orientation':pg_orient,'09_lights':pg_lights,'10_cta_permits':pg_cta1,'11_cta_help':pg_cta2}

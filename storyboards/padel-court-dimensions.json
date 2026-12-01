@@ -11,9 +11,9 @@
   "1. Hook",
   "View frames",
   "Sunset backyard in perspective: terracotta court with glass walls on a green lawn, hills and cypress trees behind.",
-  "Title: How much space does a padel court need?\nLine: Padel court dimensions, explained",
+  "Title: How much space does a padel court need?",
   "How much space do you need for an outdoor padel court? More than the court itself.",
-  "Remove the sub-text Line Done."
+  ""
  ],
  [
   "2. The court",
@@ -21,7 +21,7 @@
   "Same scene, court and walls only. Dimension labels along the near end and the side.",
   "Title: Regulation court: 65'7\" x 32'10\"\nSub-line: Playing area, 2,153 sq ft\nLabels: 32'10\" · 65'7\"",
   "A regulation padel court plays at sixty-five feet seven by thirty-two feet ten.",
-  "The steel structure needs to match the regulation steel structure. Its missing some panels. It should still be in illustrated format, but needs to match.  Done: walls now follow the regulation layout (glass back walls with mesh above, glass corners, mesh side panels toward the net, posts every 6'7\"). Redrawn from your reference renders and spec, straight-on view as before: 9'10\" (3 m) glass back walls and 13'1\" (4 m) of glass at each end of the sides, 39'4\" (12 m) of 9'10\" mesh in the middle with an opening at the net, ball-stop mesh above the end glass, 13'1\" (4 m) columns."
+  ""
  ],
  [
   "3. Concrete pad",
@@ -37,7 +37,7 @@
   "A pale clearance zone with a dashed edge appears around the pad, with 6' labels.",
   "Title: Total space you need\nCaption: About 48' x 81'\nSub-line: Leave about 6' around the pad for machinery and easy access in and out\nLabels: 6' · 6' · 6'",
   "For recreational and club play, leave about six feet clear on all sides of the pad, roughly forty-eight by eighty-one feet in total. That gives machinery room to install the court, and easy access in and out.",
-  "Add 6’ label on bottom of court Done. Check the sub-line: \"Plus around 6' around\" reads oddly; maybe \"Plus 6' around the pad\"?"
+  "It should be 36 + 6 = 42 and \n69 + 6 = 75\n\nThe access area should be calculated off the concrete pad 36 x 69 dimensions?"
  ],
  [
   "5. Steel structure",
@@ -45,21 +45,21 @@
   "Height line beside a corner post of the steel frame.",
   "Title: Tallest steel member: 13'1\"\nCaption: Glass and mesh walls on a steel frame\nLabel: 13'1\"",
   "The steel frame is the tallest part of the court. Its highest member stands thirteen feet one.",
-  "The steel frame and top ball mesh panels measure 13’1 Done: 13'1\" now measures to the top of the back ball-mesh panels."
+  ""
  ],
  [
   "6. Tip 1: setback",
   "View frames",
   "Dashed yellow property line beside the clearance zone, with a short line showing the gap.",
-  "Title: Tips before you build\nCaption: 1. Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
+  "Title: Tips before you build\nCaption: Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
   "A few tips before you build. Check your city's setback rules: how far the court has to sit from your property lines. That decides where you can place the court.",
-  "Move the setback line farther away from the court Done."
+  ""
  ],
  [
   "7. Tip 2: orientation",
   "View frames",
   "Compass on the lawn, north pointing along the court.",
-  "Title: Tips before you build\nCaption: 2. Run it north-south\nSub-line: Keeps the sun out of players' eyes\nLabels: N · S",
+  "Title: Tips before you build\nCaption: Run it north-south\nSub-line: Keeps the sun out of players' eyes\nLabels: N · S",
   "Run the court north-south to keep the sun out of players' eyes.",
   ""
  ],
@@ -67,17 +67,17 @@
   "8. Tip 3: lights",
   "View frames",
   "Four light poles with a soft glow; a utility box with a dashed line to the nearest pole.",
-  "Title: Tips before you build\nCaption: 3. Want lights?\nSub-line: Plan access to your utility box\nLabel: utility box",
+  "Title: Tips before you build\nCaption: Want lights?\nSub-line: Plan access to your utility box\nLabel: utility box",
   "And if you want lights, plan access to your utility box early.",
-  "Move the compass icon centered on the page under the court\n\nFor youtube, move the compass to the right of the text Done: compass moved (applied on the orientation page). On Reels the space under the court is covered by Instagram's caption area."
+  "Can you put the light poles directly on the court steel structure? Use the mockup I sent you"
  ],
  [
   "9. CTA: permits",
   "View frames",
   "Same scene, calm hold.",
-  "Title: Permit rules vary by city or county\nCaption: We plan this early to avoid costly redesigns",
+  "Title: Permit rules vary by city or county\nCaption: We plan this early to avoid costly redesigns\nChecklist (proposed): Site plan · Permit drawings · City review · Approved",
   "Padel courts can count as structures or fence installations, and permit requirements vary by county and city. Planning for them early avoids costly redesigns later.",
-  ""
+  "Can we do a different type of animation here to represent permit process with building? Maybe a paperwork or checklist animation on the screen near the court."
  ],
  [
   "10. CTA: we help",
@@ -85,62 +85,6 @@
   "White APL logo in the sky above the text.",
   "Title: Get a free court-fit assessment\nCaption: americanpadellabs.com",
   "We can help you navigate and plan your court for your home. Get a free court-fit assessment at americanpadellabs.com.",
-  "I think we need a small American Padel Labs logo watermark on bottom right of all screens Done: watermark on YouTube (16:9) only."
- ],
- [
-  "Archive",
-  "",
-  "Removed scenes, kept for reference. Not in v2.",
-  "",
-  "",
   ""
- ],
- [
-  "Tip: slope (removed)",
-  "",
-  "White arrow along the side of the court, from the far short end to the near one.",
-  "Title: Tips before you build\nCaption: 3. Slope the slab 0.5-0.7%\nSub-line: From one short end to the other, so water drains",
-  "Slope the slab half a percent to seven tenths of a percent, from one short end to the other, so water drains.",
-  "Removed (Raj, Nov 24)."
- ],
- [
-  "5. Net and service lines",
-  "",
-  "Net line pulses; service lines and center line draw.",
-  "Headline: NET + SERVICE LINES\nLabels: NET · 22'10\" (6.95M)\nCaption 1: NET: 2'11\" CENTER, 3'0\" POSTS\nSub-caption 1: 0.88m center, 0.92m posts\nCaption 2: SERVICE LINE: 22'10\" FROM NET\nSub-caption 2: 6.95m from the net",
-  "The net stands two feet eleven at the center and three feet at the posts. The service lines sit twenty-two feet ten from the net.",
-  "Removed (Raj, Nov 24)."
- ],
- [
-  "8. Indoors",
-  "",
-  "Side view of the full court; ceiling lines draw above.",
-  "Headline: INDOORS\nLabels: COMPETITION: 23'-26'3\" (7-8M) · MIN. CEILING 19'8\" (6M)\nUnder diagram: SIDE VIEW, FULL COURT\nCaption: 19'8\" OF CLEAR HEIGHT\nSub-caption: 6m minimum above the whole playing surface",
-  "Building indoors? You need at least nineteen feet eight of clear ceiling. Twenty-three feet for club play, twenty-six feet three for competition. Lights, ducts, and beams all go above that.",
-  "Removed: this video is outdoor courts only."
- ],
- [
-  "7. Orientation",
-  "",
-  "NEW (proposed text). Court turns to line up with a compass; low sun in the east and west.",
-  "Headline: ORIENTATION\nCompass: N · S\nCaption: OUTDOORS: RUN IT NORTH-SOUTH\nSub-caption: Keeps the low sun out of players' eyes",
-  "Outdoors, run the court's long axis north-south. East-west works, but the sun sits in players' eyes at sunrise and sunset.",
-  "Moved into Tips."
- ],
- [
-  "9. Permits",
-  "",
-  "NEW (proposed text). Checklist ticks on one by one.",
-  "Headline: CHECK YOUR CITY\nChecklist: SETBACKS · HEIGHT LIMITS · FENCE + LIGHTING RULES · PERMITS\nCaption: RULES VARY BY CITY\nSub-caption: Check early, before you design",
-  "And check your city early. Setbacks, height limits, fence and lighting rules, and permits all vary.",
-  "Setbacks moved into Tips."
- ],
- [
-  "3. The concrete slab",
-  "",
-  "NEW (proposed text). Footprint fills in as a concrete pad, then a cross-section with a slight tilt and water running off.",
-  "Headline: THE CONCRETE SLAB\nDimension labels: 36' X 69' (11M X 21M)\nArea label: 2,484 SQ FT (231 M²)\nCross-section labels: 6\" POST-TENSIONED · 4,000 PSI · PITCHED 0.5-1%\nCaption: BUILT TO DRAIN\nSub-caption: 6-inch post-tensioned slab, at least 4,000 PSI",
-  "That footprint is your concrete slab: thirty-six by sixty-nine feet, about twenty-five hundred square feet. We build it six inches thick, post-tensioned, at least four thousand PSI, and pitched slightly so water runs off. Skip this and you'll see cracking, ponding, and turf failures.",
-  "Merged into The space you need (concrete pad and ring beam); slope moved into Tips."
  ]
 ]
