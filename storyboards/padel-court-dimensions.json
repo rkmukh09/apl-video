@@ -20,7 +20,7 @@
   "View frames",
   "Same scene, court and walls only. Dimension labels along the near end and the side.",
   "Title: Regulation court: 65'7\" x 32'10\"\nLabels: 32'10\" · 65'7\"",
-  "A regulation court is about  thirty-three feet by sixty-six feet.",
+  "A regulation court is about  thirty-three by sixty-six feet.",
   ""
  ],
  [
@@ -28,14 +28,14 @@
   "View frames",
   "The concrete pad appears as a stone band around the court.",
   "Title: Concrete pad: 36' x 69'\nCaption: Includes perimeter ring beam to anchor the court\nLabels: 36' · 69'",
-  "The concrete pad you build on should be thirty-six by sixty-nine feet. That includes the perimeter beam to anchor the court to the concrete.",
+  "The concrete pad you build on should be thirty-six by sixty-nine feet. That includes the perimeter beam that anchors the court.",
   ""
  ],
  [
   "4. 48' x 81' total",
   "View frames",
   "A pale clearance zone with a dashed edge appears around the pad, with 6' labels.",
-  "Title: Total space you need\nCaption: About 48' x 81'\nSub-line: Leave about 6' around the pad for machinery and easy access in and out\nLabels: 6' · 6' · 6'",
+  "Title: Total space you need\nSub-line: Leave about 6' around the pad for machinery and easy access in and out\nCaption: About 48' x 81'\nLabels: 6' · 6' · 6'",
   "We recommend six feet clear on all sides. That gives space for installation machinery and easy access for players.",
   ""
  ],
@@ -43,9 +43,9 @@
   "5. Steel structure",
   "View frames",
   "Height line beside a corner post of the steel frame.",
-  "Title: Tallest steel member: 13'1\"\nCaption: Glass and mesh walls on a steel frame\nLabel: 13'1\"",
+  "Title: Tallest steel member: 13'1\"\nLabel: 13'1\"",
   "The steel frame is the tallest part of the court at about thirteen feet.",
-  ""
+  "Update, trimmed this"
  ],
  [
   "6. Tips before you build",
@@ -61,7 +61,7 @@
   "Dashed yellow property line beside the clearance zone, with a short line showing the gap.",
   "Title: Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
   "Check your town’s setback rules: how far the court has to be from property lines. That decides where you can place the court.",
-  ""
+  "The dashed yellow line needs to go from the setback to the court concrete pad, not the access line."
  ],
  [
   "8. Tip 2: orientation",
@@ -92,7 +92,7 @@
   "View frames",
   "White APL logo in the sky above the text.",
   "Title: Get a free court-fit assessment\nCaption: americanpadellabs.com",
-  "We can help you navigate and plan your court. Get a free court-fit assessment at americanpadellabs.com.",
+  "Get a free court-fit assessment at americanpadellabs.com.",
   ""
  ],
  [
