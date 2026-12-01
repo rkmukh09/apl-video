@@ -2,7 +2,7 @@
 
 ## 1. Facts and storyboard
 - Pull every number from the live article (website repo `rkmukh09/american-padel-labs`, `origin/main`, `src/data/blogPosts.ts`). Never invent numbers.
-- Storyboard table: Google Doc "APL - July 2026 Blog Content" (1eta5V7OTsyuLDztYGdg9JgE_tg4jyVKxQy6ajpJbex0), tab "6. LinkedIn, X, and video".
+- Storyboard table: Google Doc "APL - July 2026 Blog Content" (1eta5V7OTsyuLDztYGdg9JgE_tg4jyVKxQy6ajpJbex0), tab "6. Infographics".
   Columns: Page | Frames (all 4 formats) | Visual | On-screen text | Talk track | Changes. Keep `storyboards/<slug>.json` in sync.
 - Re-read the table before every render; Raj edits copy there.
 
