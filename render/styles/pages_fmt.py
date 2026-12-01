@@ -255,7 +255,7 @@ def pg_orient():
         tip=(cx+v[0]*(r-8),cy+v[1]*(r-8)); tail=(cx-v[0]*(r-8),cy-v[1]*(r-8)); s1=(cx+n[0]*16,cy+n[1]*16); s2=(cx-n[0]*16,cy-n[1]*16)
         d.polygon([tip,s1,s2],fill=TERRA+(255,)); d.polygon([tail,s1,s2],fill=(255,255,255,255))
         stxt(d,"N",(cx+v[0]*(r+28*SC),cy+v[1]*(r+28*SC)),LBLF()); stxt(d,"S",(cx-v[0]*(r+28*SC),cy-v[1]*(r+28*SC)),LBLF())
-    return page(walls(court(scene())),"Tip 2","Run it north-south","Keeps the sun out of players' eyes",ex)
+    return page(walls(court(scene())),"Tip 2","Run it north-south to keep sun out of players' eyes",None,ex)
 def pg_slope():
     def ex(img,d):
         p=P([(-w/2-3,-l/2),(-w/2-3,l/2)]); d.line((p[0][0],p[0][1],p[1][0],p[1][1]),fill=(255,255,255,255),width=6)
@@ -290,10 +290,12 @@ def pg_lights():
         a[:]=a*(1-g*0.65)+np.array((255,245,210))*g*0.65
     glow=cv2.GaussianBlur(glow,(0,0),28*SC)[...,None]
     a[:]=a+(np.array((255,240,200))-a)*np.clip(glow,0,1)*0.6
-    cx,cy=cols[3]; ub=P([(cx+(PAD[0]/2-hw)+(5 if FMT=='reel' else 9),cy+6)])[0]; s=SC
+    cx,cy=cols[3]; ub=P([(cx+(PAD[0]/2-hw)+{'reel':8,'wide':10}.get(FMT,16),cy+10)])[0]; s=SC   # farther from the court (Raj, Nov 30)
     cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(170,170,165),-1); cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(90,90,90),3)
     cb=P([cols[3]])[0]; dashed(a,[(ub[0]-26*s,ub[1]-10),(cb[0],cb[1])],closed=False,col=(255,236,150),seg=14,th=4)
-    def ex(img,d): lbl(d,"utility box",(ub[0],ub[1]+28*SC),28)
+    def ex(img,d):
+        tw=LBLF().getbbox("utility box")[2]; lx=min(ub[0],C['safe'][2]-tw/2)   # keep the label inside the safe zone
+        lbl(d,"utility box",(lx,ub[1]+30*SC))
     return page(a,"Tip 3","Want lights?","Plan access to your utility box",ex)
 CHECK=["Site plan","Permit drawings","City review","Approved"]
 def clipboard(img,cx,cy,sc):
