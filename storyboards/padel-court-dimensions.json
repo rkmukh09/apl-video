@@ -35,7 +35,7 @@
   "4. Tip 1: setback",
   "View frames",
   "Dashed yellow property line beside the clearance zone, with a short line showing the gap.",
-  "Title: Tip 1: Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
+  "Title: Tip 1\nCaption: Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
   "Check your town’s setback rules: how far the court has to be from property lines. That decides where you can place the court.",
   "The dashed yellow line needs to go from the setback to the court concrete pad, not the access line."
  ],
@@ -43,7 +43,7 @@
   "5. Tip 2: orientation",
   "View frames",
   "Compass on the lawn, north pointing along the court.",
-  "Title: Tip 2: Run it north-south\nSub-line: Keeps the sun out of players' eyes\nLabels: N · S",
+  "Title: Tip 2\nCaption: Run it north-south\nSub-line: Keeps the sun out of players' eyes\nLabels: N · S",
   "Run the court north-south to keep the sun out of players' eyes.",
   ""
  ],
@@ -51,7 +51,7 @@
   "6. Tip 3: lights",
   "View frames",
   "Four curved light arms mounted on the court's side columns, as in Raj's mockup. A utility box with a dashed line to the nearest column.",
-  "Title: Tip 3: Want lights?\nSub-line: Plan access to your utility box\nLabel: utility box",
+  "Title: Tip 3\nCaption: Want lights?\nSub-line: Plan access to your utility box\nLabel: utility box",
   "If you want lights, plan access to your utility box.",
   ""
  ],
@@ -59,7 +59,7 @@
   "7. Tip 4: permits",
   "View frames",
   "A clipboard checklist beside the court. Items tick off one by one; Approved stays open.",
-  "Title: Tip 4: Permit rules vary by city\nCaption: We plan this early to avoid costly redesigns\nChecklist (proposed): Site plan · Permit drawings · City review · Approved",
+  "Title: Tip 4\nCaption: Permit rules vary by city\nCaption: We plan this early to avoid costly redesigns\nChecklist (proposed): Site plan · Permit drawings · City review · Approved",
   "Permit requirements vary by county and city. Planning early avoids costly redesigns later.",
   ""
  ],
