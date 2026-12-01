@@ -320,8 +320,8 @@ def robot(img,x,y,sc):
 def pg_ai_end():
     a=walls(court(scene()))
     def ex(img,d):
-        gx,gy=P([(PAD[0]/2+7,PAD[1]/2-6)])[0]
-        sc={'reel':1.35,'feed':1.1,'square':0.85,'wide':1.1}[FMT]
+        gx,gy=P([(-2,14)])[0]   # on the court, center of frame (Raj, Nov 30)
+        sc={'reel':1.5,'feed':1.2,'square':0.95,'wide':1.2}[FMT]
         robot(img,int(gx),int(gy),sc)
     return page(a,"AI helped make this video","But AI can't build a court",None,ex)
 PAGES={'055_tips':pg_tips_title,'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
