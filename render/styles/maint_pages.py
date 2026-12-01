@@ -2,6 +2,7 @@
 # Usage: FMT=reel|feed|square|wide python3 maint_pages.py [page ...]
 # Facts: americanpadellabs.com/padel-court-maintenance and /padel-court-cleaning-machine (website repo, origin/main).
 import os, math, numpy as np, cv2
+os.environ.setdefault('TURF','blue')   # maintenance video turf: blue (Raj, Dec 1: new turf color per video)
 from PIL import Image, ImageDraw
 from pages_fmt import (C, W, H, FMT, COURT, PAD, TERRA, SC, scene, court, walls, page, lbl, stxt, LBLF, P, R, up,
                        dashed, F)
@@ -166,7 +167,7 @@ PAGES = {'01_hook': pg_hook, '02_wear': pg_wear, '03_leaves': pg_leaves, '04_san
          '06_drains': pg_drains, '07_machine': pg_machine, '08_ai': pg_ai_end}
 if __name__ == '__main__':
     import sys
-    out = f"/home/claude/video/maint{os.environ.get('VARIANT','')}/{FMT}"; os.makedirs(out, exist_ok=True)
+    out = f"/home/claude/video/maint{os.environ.get('VARIANT','_blue')}/{FMT}"; os.makedirs(out, exist_ok=True)
     for k, fn in PAGES.items():
         if len(sys.argv) > 1 and k not in sys.argv[1:]: continue
         fn().convert('RGB').save(f'{out}/{k}.jpg', quality=90)

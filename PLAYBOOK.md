@@ -37,9 +37,12 @@
   4. Tap Customize sticker text and enter a short line for the topic (dimensions: "How much space you need").
   5. Tap Done, then drag the sticker somewhere it doesn't cover the video's text, such as just below the Reel.
 
-## Variants
-- Same system in every video; change one thing per topic so thumbnails don't look like reposts (Raj, Dec 1).
-- `pages_fmt.py` reads `TURF=blue` and `SEASON=autumn`; defaults reproduce the dimensions look exactly.
+## Turf color per video (Raj, Dec 1)
+- Same scene in every video (sunset backyard, same court, text, sound). Every new video gets a new turf color; nothing else changes.
+- The turf color must contrast with the green lawn (no green turf on this scene).
+- `pages_fmt.py` reads `TURF` (default terracotta); each video's page module sets its own default.
+- Used so far: dimensions = terracotta (184,92,62); maintenance = blue (54,104,166). Add each new video here before rendering.
+- `SEASON=autumn` exists for tests only; not used (a season dates evergreen videos).
 
 ## 6. Website
 - Update the matching article to say what the video says (answer first, same tips, related-article links); keep its copy in the "3. Published" tab of the blog content doc; open a PR (Raj merges).

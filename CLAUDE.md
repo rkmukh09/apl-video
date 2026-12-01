@@ -11,3 +11,4 @@
 - Iterate with still images (one per scene) until the design is nearly final; only then render video (Raj, Nov 24). One encoded file per scene, joined with the concat demuxer.
 - Raj's writing style: sentence case, plain language, no em dashes.
 - Use Figtree for all video text.
+- Same scene every video; a new turf color for each new video (list in PLAYBOOK.md) (Raj, Dec 1).
