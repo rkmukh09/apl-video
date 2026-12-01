@@ -152,13 +152,24 @@ def fitf(s,size,w,maxw):
     f=F(size,w)
     while f.getbbox(s)[2]>maxw and size>18: size-=2; f=F(size,w)
     return f
-def wrap(s,size,w,maxw):
+def _greedy(s,size,w,maxw):
     words=s.replace(' x ','\u00a0x\u00a0').split(' '); lines=[]; cur=''
     for wd in words:
         t=(cur+' '+wd).strip()
         if F(size,w).getbbox(t)[2]>maxw and cur: lines.append(cur); cur=wd
         else: cur=t
     return lines+[cur] if cur else lines
+def wrap(s,size,w,maxw):
+    # balanced wrap (Raj, Nov 30): same line count as greedy, but the narrowest width that keeps it,
+    # so lines come out even and no single word is left alone on the last line
+    base=_greedy(s,size,w,maxw); n=len(base)
+    if n<2: return base
+    lo,hi=maxw*0.4,maxw
+    for _ in range(18):
+        mid=(lo+hi)/2
+        if len(_greedy(s,size,w,mid))<=n: hi=mid
+        else: lo=mid
+    return _greedy(s,size,w,hi)
 SC=H/1920 if FMT=='reel' else min(W,H)/1080   # type scale
 def textblock(d,title,big,small,top=0):
     x0,y0,x1,y1=C['safe']; mw=x1-x0; cx=(x0+x1)/2
@@ -166,6 +177,7 @@ def textblock(d,title,big,small,top=0):
     tl=title if isinstance(title,list) else ([title] if title else [])
     sm=small if isinstance(small,list) else ([small] if small else [])
     tsz=int(74*SC); bsz=ssz=int(56*SC)   # one caption size everywhere (Raj, Nov 30)
+    if FMT=='square': bsz=ssz=48   # square has the least room under the court
     if FMT=='wide': tsz,bsz,ssz=62,48,48; mw=700; cx=x0+mw/2
     ttl=[(s,F(tsz)) for t in tl for s in wrap(t,tsz,800,mw)]
     bg=[(s,F(bsz,700)) for s in (wrap(big,bsz,700,mw) if big else [])]
