@@ -222,7 +222,7 @@ def pg_setback():
     def ex(img,d):
         p0=P([(ACC[0]/2,-8)])[0]; p1=P([(xl,-8)])[0]; d.line((p0[0],p0[1],p1[0],p1[1]),fill=(255,255,255,255),width=4)
         pp=P([(xl,-ACC[1]/2)])[0]; lbl(d,"property line",(min(max(pp[0],C['safe'][0]+110*SC),W-120*SC),pp[1]-30*SC),28)
-    return page(a,"Tips before you build","Check your town’s setback rules","This decides where on your property a court can go",ex)
+    return page(a,"Check your town’s setback rules",None,"This decides where on your property a court can go",ex)
 def pg_orient():
     def ex(img,d):
         r=60*SC
@@ -235,7 +235,7 @@ def pg_orient():
         tip=(cx+v[0]*(r-8),cy+v[1]*(r-8)); tail=(cx-v[0]*(r-8),cy-v[1]*(r-8)); s1=(cx+n[0]*16,cy+n[1]*16); s2=(cx-n[0]*16,cy-n[1]*16)
         d.polygon([tip,s1,s2],fill=TERRA+(255,)); d.polygon([tail,s1,s2],fill=(255,255,255,255))
         stxt(d,"N",(cx+v[0]*(r+28*SC),cy+v[1]*(r+28*SC)),F(int(36*SC))); stxt(d,"S",(cx-v[0]*(r+28*SC),cy-v[1]*(r+28*SC)),F(int(36*SC)))
-    return page(walls(court(scene())),"Tips before you build","Run it north-south","Keeps the sun out of players' eyes",ex)
+    return page(walls(court(scene())),"Run it north-south",None,"Keeps the sun out of players' eyes",ex)
 def pg_slope():
     def ex(img,d):
         p=P([(-w/2-3,-l/2),(-w/2-3,l/2)]); d.line((p[0][0],p[0][1],p[1][0],p[1][1]),fill=(255,255,255,255),width=6)
@@ -263,7 +263,7 @@ def pg_lights():
     cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(170,170,165),-1); cv2.rectangle(a,(int(ub[0]-26*s),int(ub[1]-44*s)),(int(ub[0]+26*s),int(ub[1])),(90,90,90),3)
     cb=P([cols[3]])[0]; dashed(a,[(ub[0]-26*s,ub[1]-10),(cb[0],cb[1])],closed=False,col=(255,236,150),seg=14,th=4)
     def ex(img,d): lbl(d,"utility box",(ub[0],ub[1]+28*SC),28)
-    return page(a,"Tips before you build","Want lights?","Plan access to your utility box",ex)
+    return page(a,"Want lights?",None,"Plan access to your utility box",ex)
 CHECK=["Site plan","Permit drawings","City review","Approved"]
 def clipboard(img,cx,cy,sc):
     wd,ht=int(300*sc),int(320*sc)
@@ -288,7 +288,8 @@ def pg_cta1():
         else: clipboard(img,1730,560,0.85)
     return page(walls(court(scene())),"Permit rules vary by city or county","We plan this early to avoid costly redesigns",None,ex)
 def pg_cta2(): return page(walls(court(scene())),"Get a free court-fit assessment","americanpadellabs.com")
-PAGES={'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
+def pg_tips_title(): return page(walls(court(scene())),"Tips before you build",None,None)
+PAGES={'055_tips':pg_tips_title,'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
        '07_orientation':pg_orient,'09_lights':pg_lights,'10_cta_permits':pg_cta1,'11_cta_help':pg_cta2}
 if __name__=='__main__':
     import sys
