@@ -42,6 +42,7 @@ def cypress(a,x,yb,h,w,col,seed):
     pts=[(x,yb-h)]+[(x+w*math.sin(t)*(0.55+0.45*t/math.pi),yb-h+h*t/math.pi) for t in np.linspace(0.15,math.pi,30)]
     pts+=[(x-w*math.sin(t)*(0.55+0.45*t/math.pi),yb-h+h*t/math.pi) for t in np.linspace(math.pi,0.15,30)]
     fillpoly(a,pts,col,0.08,seed)
+NOCLOUD=False; SKYONLY=False   # video: clouds on their own layer so they can drift
 def scene():
     hz=C['hz']; a=np.zeros((H,W,3),np.float32)
     y=(np.arange(H,dtype=np.float32)/hz)[:,None,None]
@@ -49,11 +50,12 @@ def scene():
     yy,xx=np.mgrid[0:H,0:W]; sx=C['cx']; d=np.hypot(xx-sx,yy-(hz-40))
     a+=(np.exp(-(d/(0.34*hz))**2)*60)[...,None]*np.array([1,0.85,0.5]); sun=(d<0.1*hz).astype(np.float32)
     a=a*(1-sun[...,None])+np.array((255,236,190))*sun[...,None]
-    for k,(fx,fy,sxr,syr) in enumerate([(0.2,0.43,0.24,0.09),(0.8,0.31,0.21,0.08),(0.6,0.62,0.28,0.07)]):
+    for k,(fx,fy,sxr,syr) in enumerate([] if NOCLOUD else [(0.2,0.43,0.24,0.09),(0.8,0.31,0.21,0.08),(0.6,0.62,0.28,0.07)]):
         cx_,cy_=fx*W,fy*hz; sx_,sy_=sxr*max(W,1080),syr*hz
         g=np.exp(-(((xx-cx_)/sx_)**2+((yy-cy_)/sy_)**2))+0.35*lf(4,40+k)*np.exp(-(((xx-cx_)/(sx_*1.3))**2+((yy-cy_)/(sy_*1.6))**2))
         al=np.clip((g-0.35)*3,0,1); al=np.where(STIP<al*1.15,1.0,al*0.5)*(g>0.15)
         a=a*(1-al[...,None]*0.85)+np.array((255,240,228))*al[...,None]*0.85
+    if SKYONLY: return a
     fillpoly(a,hill(hz,0.09*hz,0.006,1.0),(222,112,128),0.06,11)
     fillpoly(a,hill(hz+0.08*hz,0.06*hz,0.009,2.2),(120,152,124),0.07,12)
     hx=(0.14 if FMT!='wide' else 0.52)*W; hy=hz+0.04*hz; s=hz/760

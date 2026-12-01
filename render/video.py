@@ -40,7 +40,7 @@ def capture(fn):
     tonly = Image.new('RGBA', (W, H), (0, 0, 0, 0)); pf.textblock(ImageDraw.Draw(tonly, 'RGBA'), got['title'], None, None, got['top'])
     fa = np.array(full).astype(np.float32) / 255; ta = np.array(tonly).astype(np.float32) / 255
     cap = fa.copy(); cap[..., 3] *= (ta[..., 3] < 0.02)
-    return dict(base=base, ext=np.array(ext).astype(np.float32) / 255, title=ta, cap=cap)
+    return dict(a=got['a'], base=base, ext=np.array(ext).astype(np.float32) / 255, title=ta, cap=cap)
 
 def ease(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
 def back(x):
@@ -79,6 +79,42 @@ def rotate_patch(layer, cx, cy, rad, deg):
     M = cv2.getRotationMatrix2D((cx - x0, cy - y0), deg, 1.0)
     out[y0:y1, x0:x1] = cv2.warpAffine(patch, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
     return out
+
+
+# ---------- ambient: drifting clouds and birds (Raj, Nov 30) ----------
+CLOUD_PX_S = 14 * SC                       # cloud drift speed, px per second
+def ambient_setup(L):
+    pf.NOCLOUD = True
+    nc_day = capture(pf.PAGES['03_pad']); nc_night = capture(pf.pg_lights)
+    pf.SKYONLY = True; sky = pf.scene(); pf.SKYONLY = False
+    pf.NOCLOUD = False
+    m = (np.abs(nc_day['a'] - sky).max(axis=2) < 1.0).astype(np.float32)          # pixels where the sky shows
+    m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]
+    return dict(mask=m, day=L['03_pad']['base'] - nc_day['base'], night=L['09_lights']['base'] - nc_night['base'])
+
+TAPER = np.clip(np.minimum(np.arange(W), W - 1 - np.arange(W)) / (140 * SC), 0, 1).astype(np.float32)[None, :, None]   # clouds fade at the frame edges, so the wrap has no seam
+def drift(img, D, mask, T):
+    s = int(round(CLOUD_PX_S * T)) % W
+    if s == 0: return img
+    return img + mask * (np.roll(D * TAPER, s, axis=1) - D)
+
+# flocks: (start s, end s, y as fraction of horizon, direction, count)
+FLOCKS = [(0.5, 12.0, 0.30, 1, 4), (13.0, 23.5, 0.20, -1, 3), (30.5, 40.0, 0.36, 1, 5)]
+def birds(img, T):
+    hz = C['hz']; rng = np.random.default_rng(3)
+    for i, (t0, t1, fy, d, n) in enumerate(FLOCKS):
+        offs = rng.uniform(-1, 1, (n, 2)); ph = rng.uniform(0, 6.28, n)
+        if not (t0 <= T <= t1): continue
+        k = (T - t0) / (t1 - t0)
+        x0 = -80 + k * (W + 160) if d > 0 else W + 80 - k * (W + 160)
+        y0 = fy * hz - 30 * SC * np.sin(k * 3.1)
+        for j in range(n):
+            x = x0 - d * j * 46 * SC + offs[j, 0] * 20 * SC; y = y0 + offs[j, 1] * 26 * SC + (j % 2) * 18 * SC
+            sz = 11 * SC * (0.8 + 0.2 * (j % 3)); flap = np.sin(T * 9 + ph[j]) * sz * 0.6
+            pts = np.float32([(x - sz, y - flap), (x - sz * 0.45, y - flap * 0.2 - sz * 0.15), (x, y),
+                              (x + sz * 0.45, y - flap * 0.2 - sz * 0.15), (x + sz, y - flap)])
+            cv2.polylines(img, [np.int32(pts * 4)], False, (62, 44, 52), max(2, int(3 * SC)), cv2.LINE_AA, shift=2)
+    return img
 
 def build():
     L = {k: capture(pf.PAGES[k]) for k, _ in ORDER}
@@ -143,8 +179,16 @@ def encode(path, frames_iter):
     if p.wait() == 0: os.replace(tmp, path)
     else: raise SystemExit(f'ffmpeg failed on {path}')
 
+def cloud_layer(k, t):
+    A = AMB
+    if k == '09_lights': return mix(A['day'], A['night'], ease(t / 0.9))
+    if k == '10_cta_permits': return mix(A['night'], A['day'], ease(t / 0.7))
+    return A['day']
+
 def compose(L, fns, k, t, prev, T, last, D):
     img, exts = fns[k](t, prev)
+    img = drift(img, cloud_layer(k, t), AMB['mask'], T)
+    if k != '09_lights': img = birds(img, T)
     out_a = 1.0 if last else ease((D - t) / 0.3)
     for layer, a, dy in exts: img = over(img, layer, a * out_a, dy)
     img = push(img, T)
@@ -152,8 +196,10 @@ def compose(L, fns, k, t, prev, T, last, D):
     ca = ease((t - 0.5) / 0.4); img = over(img, L[k]['cap'], ca * out_a, dy=(1 - ca) * 24)
     return np.clip(img, 0, 255).astype(np.uint8)
 
+AMB = None
 def main(only=None):
-    L, fns = build()
+    global AMB
+    L, fns = build(); AMB = ambient_setup(L)
     T0 = 0.0; prev = L[ORDER[0][0]]['base']; files = []
     for i, (k, D) in enumerate(ORDER):
         path = f'{OUT}/{i+1:02d}_{k}.mp4'; files.append(path)
