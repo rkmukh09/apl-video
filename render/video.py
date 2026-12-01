@@ -44,10 +44,11 @@ def capture(fn, rec=False):
     pf.LBL_N[0] = 0; pf.LBL_REC = [] if rec else None
     if got['extra']: got['extra'](ext, ImageDraw.Draw(ext, 'RGBA'))
     labels = pf.LBL_REC; pf.LBL_REC = None
-    full = Image.new('RGBA', (W, H), (0, 0, 0, 0)); pf.textblock(ImageDraw.Draw(full, 'RGBA'), got['title'], got['big'], got['small'], got['top'])
-    tonly = Image.new('RGBA', (W, H), (0, 0, 0, 0)); pf.textblock(ImageDraw.Draw(tonly, 'RGBA'), got['title'], None, None, got['top'])
-    fa = np.array(full).astype(np.float32) / 255; ta = np.array(tonly).astype(np.float32) / 255
-    cap = fa.copy(); cap[..., 3] *= (ta[..., 3] < 0.02)
+    def part(p):                                     # title and captions drawn separately, in the full layout
+        im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); pf.TEXT_PART = p
+        pf.textblock(ImageDraw.Draw(im, 'RGBA'), got['title'], got['big'], got['small'], got['top']); pf.TEXT_PART = None
+        return np.array(im).astype(np.float32) / 255
+    ta = part('title'); cap = part('cap')
     return dict(a=got['a'], base=base, ext=np.array(ext).astype(np.float32) / 255, title=ta, cap=cap, labels=labels)
 
 def ease(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
@@ -81,6 +82,12 @@ def plan_rect(w, l, y0, y1):
     """Screen polygon of the plan rectangle of width w between y0 (far) and y1 (near)."""
     return pf.P([(-w / 2, y0), (w / 2, y0), (w / 2, y1), (-w / 2, y1)])
 
+WATERMARK = None
+if FMT == 'wide':
+    _x0, _y0, _x1, _y1 = C['safe']; _h = 90
+    _lg = pf.LOGO.resize((int(pf.LOGO.width * _h / pf.LOGO.height), _h), Image.LANCZOS)
+    _wm = Image.new('RGBA', (W, H), (0, 0, 0, 0)); _wm.alpha_composite(_lg, (int(_x1 - _lg.width), int(_y1 - _lg.height)))
+    WATERMARK = np.array(_wm).astype(np.float32) / 255
 TOTAL = sum(d for _, d in ORDER)
 CX, CY = W / 2, H * 0.58
 def push(img, T):
@@ -261,10 +268,10 @@ def build():
             'square': (C['safe'][0] + r + 60, 560)}.get(FMT)
     if comp is None: cb = pf.P([(0, pf.COURT[1] / 2 + 4.5)])[0][1]; comp = (C['cx'], cb + r + 40 * SC)
     pw, pl = pf.PAD
-    logo_h = int(H * 0.22) if FMT == 'reel' else int(H * 0.34)
+    logo_h = int(H * 0.22) if FMT == 'reel' else int(H * 0.34) if FMT == 'wide' else int(C['hz'] * 0.58)   # feed/square: fits the sky above the court
     lg = pf.LOGO.resize((int(pf.LOGO.width * logo_h / pf.LOGO.height), logo_h), Image.LANCZOS)
     lx = (C['safe'][0] + 350) if FMT == 'wide' else C['cx']                     # logo sits in the sky / text column, clear of the robot
-    ly = (H * 0.45) if FMT == 'wide' else (C['safe'][1] + 40 * SC + lg.height / 2)
+    ly = (H * 0.45) if FMT == 'wide' else (C['safe'][1] + (40 * SC if FMT == 'reel' else 10) + lg.height / 2)
     logo = Image.new('RGBA', (W, H), (0, 0, 0, 0)); logo.alpha_composite(lg, (int(lx - lg.width / 2), int(ly - lg.height / 2)))
     logo = rgba(logo)
 
@@ -390,6 +397,7 @@ def compose(L, fns, amb, k, t, prev, T, last, D):
         img = over(img, L['12_ai']['title'], fo); img = over(img, L['12_ai']['cap'], fo)
         for layer, a, dy in exts: img = over(img, layer, a, dy)
         return np.clip(img, 0, 255).astype(np.uint8)
+    if WATERMARK is not None: img = over(img, WATERMARK, 0.85)
     t1, t2 = TEXT_T.get(k, (0.1, 0.5))
     ta = ease((t - t1) / 0.4); img = over(img, L[k]['title'], ta * out_a, dy=(1 - ta) * 24)
     ca = ease((t - t2) / 0.4); img = over(img, L[k]['cap'], ca * out_a, dy=(1 - ca) * 24)

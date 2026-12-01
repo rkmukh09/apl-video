@@ -176,6 +176,7 @@ def wrap(s,size,w,maxw):
         else: lo=mid
     return _greedy(s,size,w,hi)
 SC=H/1920 if FMT=='reel' else min(W,H)/1080   # type scale
+TEXT_PART=None
 def textblock(d,title,big,small,top=0):
     x0,y0,x1,y1=C['safe']; mw=x1-x0; cx=(x0+x1)/2
     T=[]   # (string, font) lines in order
@@ -188,8 +189,11 @@ def textblock(d,title,big,small,top=0):
     bg=[(s,F(bsz,700)) for s in (wrap(big,bsz,700,mw) if big else [])]
     sl=[(s,F(ssz,700)) for t in sm for s in wrap(t,ssz,700,mw)]
     def stack(lines,ytop,gap=1.25):
-        y=ytop
-        for s,f in lines: h=f.size*gap; stxt(d,s,(cx,y+h/2),f); y+=h
+        y=ytop; draw=TEXT_PART is None or (TEXT_PART=='title')==(lines is ttl)   # video: draw title or captions only, same layout
+        for s,f in lines:
+            h=f.size*gap
+            if draw: stxt(d,s,(cx,y+h/2),f)
+            y+=h
         return y
     if C['text']=='top':
         y=stack(ttl,y0+10+top); y=stack(bg,y+20); stack(sl,y+6)
