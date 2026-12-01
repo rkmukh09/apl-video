@@ -12,7 +12,7 @@
   "View frames",
   "Sunset backyard in perspective: terracotta court with glass walls on a green lawn, hills and cypress trees behind.",
   "Title: How much space does a padel court need?",
-  "How much space do you need for an outdoor padel court? More than the court itself.",
+  "How much space does a padel court need? More than the court itself.",
   ""
  ],
  [
@@ -20,8 +20,8 @@
   "View frames",
   "Same scene, court and walls only. Dimension labels along the near end and the side.",
   "Title: Regulation court: 65'7\" x 32'10\"\nLabels: 32'10\" · 65'7\"",
-  "A regulation padel court plays at sixty-five feet seven by thirty-two feet ten.",
-  "Remove square footage"
+  "A regulation court is thirty-two feet ten inches by sixty-five feet seven inches.",
+  ""
  ],
  [
   "3. Concrete pad",
@@ -36,7 +36,7 @@
   "View frames",
   "A pale clearance zone with a dashed edge appears around the pad, with 6' labels.",
   "Title: Total space you need\nCaption: About 48' x 81'\nSub-line: Leave about 6' around the pad for machinery and easy access in and out\nLabels: 6' · 6' · 6'",
-  "For recreational and club play, leave about six feet clear on all sides of the pad, roughly forty-eight by eighty-one feet in total. That gives machinery room to install the court, and easy access in and out.",
+  "We recommend six feet clear on all sides. That gives space for machinery to install the court, and easy access for players in and out.",
   ""
  ],
  [
@@ -44,7 +44,7 @@
   "View frames",
   "Height line beside a corner post of the steel frame.",
   "Title: Tallest steel member: 13'1\"\nCaption: Glass and mesh walls on a steel frame\nLabel: 13'1\"",
-  "The steel frame is the tallest part of the court. Its highest member stands thirteen feet one.",
+  "The steel frame is the tallest part of the court. The highest member stands about thirteen feet.",
   ""
  ],
  [
@@ -53,14 +53,14 @@
   "Section card: same scene; the title appears on its own, then gives way to each tip.",
   "Title: Tips before you build",
   "A few tips before you build.",
-  "New (Raj, Nov 30): tips get their own title card; pages 7 to 9 drop the repeated title."
+  ""
  ],
  [
   "7. Tip 1: setback",
   "View frames",
   "Dashed yellow property line beside the clearance zone, with a short line showing the gap.",
   "Title: Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
-  "Check your city's setback rules: how far the court has to sit from your property lines. That decides where you can place the court.",
+  "Check your town’s setback rules: how far the court has to be from property lines. That decides where you can place the court.",
   ""
  ],
  [
@@ -76,7 +76,7 @@
   "View frames",
   "Four curved light arms mounted on the court's side columns, as in Raj's mockup. A utility box with a dashed line to the nearest column.",
   "Title: Want lights?\nSub-line: Plan access to your utility box\nLabel: utility box",
-  "And if you want lights, plan access to your utility box early.",
+  "If you want lights, plan access to your utility box.",
   ""
  ],
  [
@@ -84,7 +84,7 @@
   "View frames",
   "A clipboard checklist beside the court. Items tick off one by one; Approved stays open.",
   "Title: Permit rules vary by city or county\nCaption: We plan this early to avoid costly redesigns\nChecklist (proposed): Site plan · Permit drawings · City review · Approved",
-  "Padel courts can count as structures or fence installations, and permit requirements vary by county and city. Planning for them early avoids costly redesigns later.",
+  "Permit requirements vary by county and city. Planning for them early avoids costly redesigns later.",
   ""
  ],
  [
@@ -94,5 +94,13 @@
   "Title: Get a free court-fit assessment\nCaption: americanpadellabs.com",
   "We can help you navigate and plan your court for your home. Get a free court-fit assessment at americanpadellabs.com.",
   ""
+ ],
+ [
+  "12. AI ending",
+  "View frames",
+  "Same scene. A small robot with a shovel stands beside the court, looking puzzled.",
+  "Title: AI helped make this video\nCaption: But AI can’t build a court",
+  "AI helped make this video. But AI can’t build a court.",
+  "New (Raj, Nov 30): fun closing page."
  ]
 ]
