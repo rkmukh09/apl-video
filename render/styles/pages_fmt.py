@@ -323,7 +323,7 @@ def pg_ai_end():
         gx,gy=P([(-2,14)])[0]   # on the court, center of frame (Raj, Nov 30)
         sc={'reel':1.5,'feed':1.2,'square':0.95,'wide':1.2}[FMT]
         robot(img,int(gx),int(gy),sc)
-    return page(a,"AI helped make this video","But AI can't build a court",None,ex)
+    return page(a,"AI can’t build a court",None,None,ex)
 PAGES={'055_tips':pg_tips_title,'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
        '07_orientation':pg_orient,'09_lights':pg_lights,'10_cta_permits':pg_cta1,'11_cta_help':pg_cta2,'12_ai':pg_ai_end}
 if __name__=='__main__':
