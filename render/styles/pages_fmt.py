@@ -15,6 +15,10 @@ FMT=os.environ.get('FMT','reel'); C=FMTS[FMT]; W,H=C['W'],C['H']
 FT=dict(COURT=(32+10/12,65+7/12),PAD=(36.0,69.0),ACC=(48.0,81.0)); SV=22+10/12
 COURT,PAD,ACC=FT['COURT'],FT['PAD'],FT['ACC']
 TERRA=(184,92,62)
+# Per-video variants (Raj, Dec 1): same system, one thing changes per topic. TURF=blue, SEASON=autumn.
+if os.environ.get('TURF')=='blue': TERRA=(54,104,166)
+AUTUMN=os.environ.get('SEASON')=='autumn'
+def _c(summer,autumn): return autumn if AUTUMN else summer
 LOGO=Image.open(os.path.join(ROOT,'brand','logo.png')).convert('RGBA')
 rng=np.random.default_rng(21)
 _f={}
@@ -58,18 +62,18 @@ def scene():
         a=a*(1-al[...,None]*0.85)+np.array((255,240,228))*al[...,None]*0.85
     if SKYONLY: return a
     fillpoly(a,hill(hz,0.09*hz,0.006,1.0),(222,112,128),0.06,11)
-    fillpoly(a,hill(hz+0.08*hz,0.06*hz,0.009,2.2),(120,152,124),0.07,12)
+    fillpoly(a,hill(hz+0.08*hz,0.06*hz,0.009,2.2),_c((120,152,124),(176,128,84)),0.07,12)
     hx=(0.14 if FMT!='wide' else 0.52)*W; hy=hz+0.04*hz; s=hz/760
     fillpoly(a,[(hx,hy),(hx+120*s,hy),(hx+120*s,hy+70*s),(hx,hy+70*s)],(246,226,200),0.04,13)
     fillpoly(a,[(hx-12*s,hy+2*s),(hx+60*s,hy-45*s),(hx+132*s,hy+2*s)],(204,108,84),0.06,14)
     fillpoly(a,[(hx+50*s,hy+30*s),(hx+72*s,hy+30*s),(hx+72*s,hy+70*s),(hx+50*s,hy+70*s)],(120,80,70),0.0,15)
-    gy=hz+0.16*hz; fillpoly(a,hill(gy,0.025*hz,0.012,0.4),(98,142,94),0.03,16)
+    gy=hz+0.16*hz; fillpoly(a,hill(gy,0.025*hz,0.012,0.4),_c((98,142,94),(132,138,78)),0.03,16)
     for k in range(-14,15):
-        xf=C['cx']+k*70; xn=C['cx']+k*260; fillpoly(a,[(xf,gy),(xf+35,gy),(xn+130,H),(xn,H)],(106,150,98),0.02,30+(k%9))
+        xf=C['cx']+k*70; xn=C['cx']+k*260; fillpoly(a,[(xf,gy),(xf+35,gy),(xn+130,H),(xn,H)],_c((106,150,98),(140,144,82)),0.02,30+(k%9))
     for k,(fx,h) in enumerate(((0.055,300),(0.92,340),(0.975,260),(0.03,220))):
         cypress(a,fx*W,gy+20*s,h*s,34*s,(46,88,70),50+k)
     for k in range(4):
-        x=W*(0.22+0.19*k); fillpoly(a,[(x+30*s*math.cos(u),gy-8-18*s*abs(math.sin(u))) for u in np.linspace(0,math.pi,20)],(76,118,80),0.05,70+k)
+        x=W*(0.22+0.19*k); fillpoly(a,[(x+30*s*math.cos(u),gy-8-18*s*abs(math.sin(u))) for u in np.linspace(0,math.pi,20)],_c((76,118,80),[(200,98,48),(220,150,56),(176,70,44),(214,124,52)][k]),0.05,70+k)
     return a
 SRC=np.float32([[-24,-40.5],[24,-40.5],[24,40.5],[-24,40.5]])
 DST=np.float32([[C['cx']-C['fw'],C['ct']],[C['cx']+C['fw'],C['ct']],[C['cx']+C['nw'],C['cb']],[C['cx']-C['nw'],C['cb']]])

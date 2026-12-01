@@ -1,6 +1,7 @@
 # Rules for this repo
 - Follow PLAYBOOK.md for any new topic video (storyboard, stills, video, sound, thumbnails, posting list, website).
 - Send a thumbnail per channel with every video (Raj, Dec 1).
+- End every video with the full posting checklist: channel, caption, and the Instagram Story link-sticker steps (PLAYBOOK.md section 5) (Raj, Dec 1).
 - Read brand/BRAND.md before designing or rendering anything.
 - Facts only from the live article on americanpadellabs.com (check the website repo rkmukh09/american-padel-labs, origin/main). Never invent numbers.
 - Court enclosure (Raj's spec, Nov 24): 9'10" (3 m) glass back walls; 13'1" (4 m) of glass at each end of the sides; 39'4" (12 m) of 9'10" mesh in the middle with an opening at the net; ball-stop mesh above the end glass; 13'1" (4 m) columns. Ignore enclosure heights on the website.

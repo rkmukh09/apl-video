@@ -30,6 +30,16 @@
 - Thumbnails from the key-answer page: YouTube 1280x720 (wide), Shorts/Reels cover 1080x1920 (reel), LinkedIn 1080x1080 (square).
 - Posting list with short captions: YouTube regular (wide), YouTube Shorts (reel), Instagram Reels (reel), TikTok (reel), LinkedIn (square), Facebook (feed).
 - Drive uploads over about 3 MB fail from this session; Raj drags those in.
+- End every video with the full posting checklist (Raj, Dec 1), one entry per channel: a) channel, b) caption, c) for Instagram Reels, the Story link-sticker steps:
+  1. After adding the Reel to your Story, tap the sticker icon at the top (the square smiley face).
+  2. Tap Link.
+  3. Paste `americanpadellabs.com/<article slug>`.
+  4. Tap Customize sticker text and enter a short line for the topic (dimensions: "How much space you need").
+  5. Tap Done, then drag the sticker somewhere it doesn't cover the video's text, such as just below the Reel.
+
+## Variants
+- Same system in every video; change one thing per topic so thumbnails don't look like reposts (Raj, Dec 1).
+- `pages_fmt.py` reads `TURF=blue` and `SEASON=autumn`; defaults reproduce the dimensions look exactly.
 
 ## 6. Website
 - Update the matching article to say what the video says (answer first, same tips, related-article links); keep its copy in the "3. Published" tab of the blog content doc; open a PR (Raj merges).
