@@ -29,7 +29,7 @@
 ## 5. Deliverables
 - Four files: reel 9:16, feed 4:5, square 1:1, wide 16:9 (watermark on wide only).
 - Thumbnails from the key-answer page: YouTube 1280x720 (wide), Shorts/Reels cover 1080x1920 (reel), LinkedIn 1080x1080 (square).
-- Posting list with short captions: YouTube regular (wide), YouTube Shorts (reel), Instagram Reels (reel), TikTok (reel), LinkedIn (square), Facebook (feed).
+- Posting list with short captions: YouTube regular (wide), YouTube Shorts (reel), Instagram Reels (reel), TikTok (reel), LinkedIn (square), Facebook (feed), X / x.com (wide, caption under 280 characters, article link in a reply).
 - Drive uploads over about 3 MB fail from this session; Raj drags those in.
 - End every video with the full posting checklist (Raj, Dec 1), one entry per channel: a) channel, b) caption, c) for Instagram Reels, the Story link-sticker steps:
   1. After adding the Reel to your Story, tap the sticker icon at the top (the square smiley face).
