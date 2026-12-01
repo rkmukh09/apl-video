@@ -207,14 +207,17 @@ def page(a,title,big,small=None,extra=None,top=0):
     img.alpha_composite(lg,(int(x1-lg.width),int(y1-lg.height)))
     return img
 LBLF=lambda: F(max(28,int(42*SC)))   # one label size everywhere (Raj, Nov 30)
-def lbl(d,s,xy,size=None): stxt(d,s,xy,LBLF())
+LBL_ONLY=None; LBL_N=[0]   # video: draw only some labels so they can appear in order
+def lbl(d,s,xy,size=None):
+    n=LBL_N[0]; LBL_N[0]+=1
+    if LBL_ONLY is None or n in LBL_ONLY: stxt(d,s,xy,LBLF())
 w,l=COURT
 def pg_hook():
     # hook and court combined (Raj, Nov 30)
     def ex(img,d):
         p=P([(-w/2,l/2+3),(w/2,l/2+3)]); lbl(d,"32'10\"",tuple(p.mean(0)+[0,20*SC]))
         q=P([(w/2+4,-l/2),(w/2+4,l/2)]); lbl(d,"65'7\"",tuple(q.mean(0)+[55*SC,0]))
-    return page(walls(court(scene(),pad=False)),"How much space does a padel court need?","Regulation court 65'7\" x 32'10\"",None,ex)
+    return page(walls(court(scene(),pad=False)),"How much space does a padel court need?","Regulation court: 32'10\" x 65'7\"",None,ex)
 def pg_court():
     def ex(img,d):
         p=P([(-w/2,l/2+3),(w/2,l/2+3)]); lbl(d,"32'10\"",tuple(p.mean(0)+[0,20*SC]))
@@ -224,12 +227,12 @@ def pg_pad():
     def ex(img,d):
         p=P([(-PAD[0]/2,PAD[1]/2+3),(PAD[0]/2,PAD[1]/2+3)]); lbl(d,"36'",tuple(p.mean(0)+[0,22*SC]))
         q=P([(PAD[0]/2+4,-PAD[1]/2),(PAD[0]/2+4,PAD[1]/2)]); lbl(d,"69'",tuple(q.mean(0)+[50*SC,0]))
-    return page(walls(court(scene())),"Concrete pad: 36' x 69'","Includes perimeter ring beam to anchor the court",None,ex)
+    return page(walls(court(scene())),"Concrete pad: 36' x 69'","Includes the ring beam that anchors the court",None,ex)
 def pg_total():
     a=walls(court(scene(),clear=True)); dashed(a,R(*ACC))
     def ex(img,d):
         for p in [((ACC[0]+PAD[0])/4,0),(-(ACC[0]+PAD[0])/4,0),(0,-(ACC[1]+PAD[1])/4),(0,(ACC[1]+PAD[1])/4)]: lbl(d,"6'",tuple(P([p])[0]),36)
-    return page(a,"Recommend 48’ x 81’ total space",None,"About 6' around for installation and easy player access",ex)   # order per doc (Raj, Nov 30)
+    return page(a,"Plan for 48' x 81' total",None,"About 6' around for installation and easy player access",ex)   # order per doc (Raj, Nov 30)
 def pg_steel():
     def ex(img,d):
         x,y=w/2,l/2; b=P([(x,y)])[0]; t=up(x,y,13+1/12); dx=40*SC
@@ -244,7 +247,7 @@ def pg_setback():
         p0=P([(w/2,-8)])[0]; p1=P([(xl,-8)])[0]; d.line((p0[0],p0[1],p1[0],p1[1]),fill=(255,255,255,255),width=4)   # setback measured from the concrete pad (Raj, Nov 30)
         for q in (p0,p1): d.line((q[0],q[1]-12*SC,q[0],q[1]+12*SC),fill=(255,255,255,255),width=4)
         pp=P([(xl,-ACC[1]/2)])[0]; lbl(d,"property line",(min(max(pp[0],C['safe'][0]+110*SC),W-120*SC),pp[1]-30*SC),28)
-    return page(a,"Tip 1","Check your town’s setback rules","This decides where on your property a court can go",ex)
+    return page(a,"Tip 1","Check your town's setback rules","This decides where on your property a court can go",ex)
 def pg_orient():
     def ex(img,d):
         r=60*SC
@@ -257,7 +260,7 @@ def pg_orient():
         tip=(cx+v[0]*(r-8),cy+v[1]*(r-8)); tail=(cx-v[0]*(r-8),cy-v[1]*(r-8)); s1=(cx+n[0]*16,cy+n[1]*16); s2=(cx-n[0]*16,cy-n[1]*16)
         d.polygon([tip,s1,s2],fill=TERRA+(255,)); d.polygon([tail,s1,s2],fill=(255,255,255,255))
         stxt(d,"N",(cx+v[0]*(r+28*SC),cy+v[1]*(r+28*SC)),LBLF()); stxt(d,"S",(cx-v[0]*(r+28*SC),cy-v[1]*(r+28*SC)),LBLF())
-    return page(walls(court(scene())),"Tip 2","Run it north-south to keep sun out of players' eyes",None,ex)
+    return page(walls(court(scene())),"Tip 2","Run it north-south to keep the sun out of players' eyes",None,ex)
 def pg_slope():
     def ex(img,d):
         p=P([(-w/2-3,-l/2),(-w/2-3,l/2)]); d.line((p[0][0],p[0][1],p[1][0],p[1][1]),fill=(255,255,255,255),width=6)
@@ -348,7 +351,7 @@ def pg_ai_end():
         gx,gy=P([(-2,14)])[0]   # on the court, center of frame (Raj, Nov 30)
         sc={'reel':1.5,'feed':1.2,'square':0.95,'wide':1.2}[FMT]
         robot(img,int(gx),int(gy),sc)
-    return page(a,"AI can’t build a court","Get a free court assessment","americanpadellabs.com",ex)   # CTA and AI ending combined (Raj, Nov 30)
+    return page(a,"AI can't build a court","Get a free court assessment","americanpadellabs.com",ex)   # CTA and AI ending combined (Raj, Nov 30)
 PAGES={'055_tips':pg_tips_title,'01_hook':pg_hook,'02_court':pg_court,'03_pad':pg_pad,'04_total':pg_total,'05_steel':pg_steel,'06_setback':pg_setback,
        '07_orientation':pg_orient,'09_lights':pg_lights,'10_cta_permits':pg_cta1,'11_cta_help':pg_cta2,'12_ai':pg_ai_end}
 if __name__=='__main__':

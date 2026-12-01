@@ -35,6 +35,7 @@ def capture(fn):
     finally: pf.page = real
     base = pf.finish(got['a']).astype(np.float32)
     ext = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    pf.LBL_N[0] = 0
     if got['extra']: got['extra'](ext, ImageDraw.Draw(ext, 'RGBA'))
     full = Image.new('RGBA', (W, H), (0, 0, 0, 0)); pf.textblock(ImageDraw.Draw(full, 'RGBA'), got['title'], got['big'], got['small'], got['top'])
     tonly = Image.new('RGBA', (W, H), (0, 0, 0, 0)); pf.textblock(ImageDraw.Draw(tonly, 'RGBA'), got['title'], None, None, got['top'])
@@ -119,6 +120,10 @@ def birds(img, T):
 def build():
     L = {k: capture(pf.PAGES[k]) for k, _ in ORDER}
     plain = L['03_pad']['base']
+    lab = {}                                          # width label first, then length (Raj, Nov 30)
+    for k in ('01_hook', '03_pad'):
+        pf.LBL_ONLY = [0]; w_ = capture(pf.PAGES[k])['ext']; pf.LBL_ONLY = [1]; l_ = capture(pf.PAGES[k])['ext']; pf.LBL_ONLY = None
+        lab[k] = (w_, l_)
     pf.LIT = []; night_off = capture(pf.pg_lights)['base']
     lit_states = []
     for order in ([0], [0, 2], [0, 2, 1], [0, 2, 1, 3]):
@@ -135,9 +140,9 @@ def build():
             'square': (C['safe'][0] + r + 60, 560)}.get(FMT)
     if comp is None: cb = pf.P([(0, pf.COURT[1] / 2 + 4.5)])[0][1]; comp = (C['cx'], cb + r + 40 * SC)
 
-    def hook(t, prev): return L['01_hook']['base'], [(L['01_hook']['ext'], ease((t - 0.9) / 0.4), 0)]
+    def hook(t, prev): return L['01_hook']['base'], [(lab['01_hook'][0], ease((t - 0.9) / 0.35), 0), (lab['01_hook'][1], ease((t - 1.3) / 0.35), 0)]
     def pad(t, prev):
-        return mix(prev, L['03_pad']['base'], ease(t / 0.6)), [(L['03_pad']['ext'], ease((t - 0.6) / 0.4), 0)]
+        return mix(prev, L['03_pad']['base'], ease(t / 0.6)), [(lab['03_pad'][0], ease((t - 0.6) / 0.35), 0), (lab['03_pad'][1], ease((t - 1.0) / 0.35), 0)]
     def total(t, prev):
         img = mix(prev, plain, ease(t / 0.3))
         m = path_mask(acc, ease((t - 0.3) / 1.2), 46 * SC)
