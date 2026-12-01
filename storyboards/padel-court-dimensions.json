@@ -19,9 +19,9 @@
   "2. The court",
   "View frames",
   "Same scene, court and walls only. Dimension labels along the near end and the side.",
-  "Title: Regulation court: 65'7\" x 32'10\"\nSub-line: Playing area, 2,153 sq ft\nLabels: 32'10\" · 65'7\"",
+  "Title: Regulation court: 65'7\" x 32'10\"\nLabels: 32'10\" · 65'7\"",
   "A regulation padel court plays at sixty-five feet seven by thirty-two feet ten.",
-  ""
+  "Remove square footage"
  ],
  [
   "3. Concrete pad",
@@ -37,7 +37,7 @@
   "A pale clearance zone with a dashed edge appears around the pad, with 6' labels.",
   "Title: Total space you need\nCaption: About 48' x 81'\nSub-line: Leave about 6' around the pad for machinery and easy access in and out\nLabels: 6' · 6' · 6'",
   "For recreational and club play, leave about six feet clear on all sides of the pad, roughly forty-eight by eighty-one feet in total. That gives machinery room to install the court, and easy access in and out.",
-  "It should be 36 + 6 = 42 and \n69 + 6 = 75\n\nThe access area should be calculated off the concrete pad 36 x 69 dimensions?"
+  ""
  ],
  [
   "5. Steel structure",
@@ -48,39 +48,47 @@
   ""
  ],
  [
-  "6. Tip 1: setback",
+  "6. Tips before you build",
+  "View frames",
+  "Section card: same scene; the title appears on its own, then gives way to each tip.",
+  "Title: Tips before you build",
+  "A few tips before you build.",
+  "New (Raj, Nov 30): tips get their own title card; pages 7 to 9 drop the repeated title."
+ ],
+ [
+  "7. Tip 1: setback",
   "View frames",
   "Dashed yellow property line beside the clearance zone, with a short line showing the gap.",
-  "Title: Tips before you build\nCaption: Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
-  "A few tips before you build. Check your city's setback rules: how far the court has to sit from your property lines. That decides where you can place the court.",
+  "Title: Check your town’s setback rules\nSub-line: This decides where on your property a court can go\nLabel: property line",
+  "Check your city's setback rules: how far the court has to sit from your property lines. That decides where you can place the court.",
   ""
  ],
  [
-  "7. Tip 2: orientation",
+  "8. Tip 2: orientation",
   "View frames",
   "Compass on the lawn, north pointing along the court.",
-  "Title: Tips before you build\nCaption: Run it north-south\nSub-line: Keeps the sun out of players' eyes\nLabels: N · S",
+  "Title: Run it north-south\nSub-line: Keeps the sun out of players' eyes\nLabels: N · S",
   "Run the court north-south to keep the sun out of players' eyes.",
   ""
  ],
  [
-  "8. Tip 3: lights",
+  "9. Tip 3: lights",
   "View frames",
-  "Four light poles with a soft glow; a utility box with a dashed line to the nearest pole.",
-  "Title: Tips before you build\nCaption: Want lights?\nSub-line: Plan access to your utility box\nLabel: utility box",
+  "Four curved light arms mounted on the court's side columns, as in Raj's mockup. A utility box with a dashed line to the nearest column.",
+  "Title: Want lights?\nSub-line: Plan access to your utility box\nLabel: utility box",
   "And if you want lights, plan access to your utility box early.",
-  "Can you put the light poles directly on the court steel structure? Use the mockup I sent you"
+  ""
  ],
  [
-  "9. CTA: permits",
+  "10. CTA: permits",
   "View frames",
-  "Same scene, calm hold.",
+  "A clipboard checklist beside the court. Items tick off one by one; Approved stays open.",
   "Title: Permit rules vary by city or county\nCaption: We plan this early to avoid costly redesigns\nChecklist (proposed): Site plan · Permit drawings · City review · Approved",
   "Padel courts can count as structures or fence installations, and permit requirements vary by county and city. Planning for them early avoids costly redesigns later.",
-  "Can we do a different type of animation here to represent permit process with building? Maybe a paperwork or checklist animation on the screen near the court."
+  ""
  ],
  [
-  "10. CTA: we help",
+  "11. CTA: we help",
   "View frames",
   "White APL logo in the sky above the text.",
   "Title: Get a free court-fit assessment\nCaption: americanpadellabs.com",

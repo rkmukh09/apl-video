@@ -198,7 +198,7 @@ def pg_court():
     def ex(img,d):
         p=P([(-w/2,l/2+3),(w/2,l/2+3)]); lbl(d,"32'10\"",tuple(p.mean(0)+[0,20*SC]))
         q=P([(w/2+4,-l/2),(w/2+4,l/2)]); lbl(d,"65'7\"",tuple(q.mean(0)+[55*SC,0]))
-    return page(walls(court(scene(),pad=False)),"Regulation court: 65'7\" x 32'10\"",None,"Playing area, 2,153 sq ft",ex)
+    return page(walls(court(scene(),pad=False)),"Regulation court: 65'7\" x 32'10\"",None,None,ex)
 def pg_pad():
     def ex(img,d):
         p=P([(-PAD[0]/2,PAD[1]/2+3),(PAD[0]/2,PAD[1]/2+3)]); lbl(d,"36'",tuple(p.mean(0)+[0,22*SC]))
