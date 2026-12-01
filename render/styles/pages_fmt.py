@@ -165,8 +165,8 @@ def textblock(d,title,big,small,top=0):
     T=[]   # (string, font) lines in order
     tl=title if isinstance(title,list) else ([title] if title else [])
     sm=small if isinstance(small,list) else ([small] if small else [])
-    tsz,bsz,ssz=int(74*SC),int(60*SC),int(36*SC)
-    if FMT=='wide': tsz,bsz,ssz=62,54,32; mw=640; cx=x0+mw/2
+    tsz,bsz,ssz=int(74*SC),int(66*SC),int(46*SC)   # bigger captions (Raj, Nov 30)
+    if FMT=='wide': tsz,bsz,ssz=62,58,40; mw=700; cx=x0+mw/2
     ttl=[(s,F(tsz)) for t in tl for s in wrap(t,tsz,800,mw)]
     bg=[(s,F(bsz)) for s in (wrap(big,bsz,800,mw) if big else [])]
     sl=[(s,F(ssz,700)) for t in sm for s in wrap(t,ssz,700,mw)]
