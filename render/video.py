@@ -17,9 +17,9 @@ OUT = f'/home/claude/video/out/{FMT}'
 os.makedirs(OUT, exist_ok=True)
 
 # page order and on-screen hold times (seconds, set for reading speed; total stays under 60 s)
-ORDER = [('01_hook', 3.5), ('02_court', 4.0), ('03_pad', 4.5), ('04_total', 5.5), ('05_steel', 4.5),
-         ('055_tips', 2.5), ('06_setback', 5.0), ('07_orientation', 4.0), ('09_lights', 4.5),
-         ('10_cta_permits', 5.0), ('11_cta_help', 4.5), ('12_ai', 3.5)]
+ORDER = [('01_hook', 3.0), ('02_court', 3.5), ('03_pad', 4.0), ('04_total', 4.5),
+         ('055_tips', 2.0), ('06_setback', 4.0), ('07_orientation', 3.5), ('09_lights', 4.0),
+         ('10_cta_permits', 4.5), ('11_cta_help', 4.0), ('12_ai', 3.0)]   # 40 s for Instagram; steel page dropped (Raj, Nov 30)
 
 def capture(fn):
     """Run a page function, but split it into layers instead of flattening."""
@@ -78,13 +78,13 @@ def main(only=None):
             n = int(round(D * FPS))
             for f in range(n):
                 t = f / FPS; T = T0 + t
-                kb = ease((t - 0.0) / 0.8) if prev is not None else 1.0       # scene change dissolves in
+                kb = ease((t - 0.0) / 0.6) if prev is not None else 1.0       # scene change dissolves in
                 img = L['base'] if kb >= 1 else prev['base'] * (1 - kb) + L['base'] * kb
-                out_a = ease((D - t) / 0.35) if nxt_exists else 1.0           # fade out labels/text at the end
-                img = over(img, L['ext'], ease((t - 0.7) / 0.5) * out_a)
+                out_a = ease((D - t) / 0.3) if nxt_exists else 1.0           # fade out labels/text at the end
+                img = over(img, L['ext'], ease((t - 0.5) / 0.4) * out_a)
                 img = push(img, T)
-                ta = ease((t - 0.15) / 0.5); img = over(img, L['title'], ta * out_a, dy=(1 - ta) * 24)
-                ca = ease((t - 0.75) / 0.5); img = over(img, L['cap'], ca * out_a, dy=(1 - ca) * 24)
+                ta = ease((t - 0.1) / 0.4); img = over(img, L['title'], ta * out_a, dy=(1 - ta) * 24)
+                ca = ease((t - 0.5) / 0.4); img = over(img, L['cap'], ca * out_a, dy=(1 - ca) * 24)
                 yield np.clip(img, 0, 255).astype(np.uint8)
         encode(path, frames()); print('done', path, flush=True)
         T0 += D; prev = L
